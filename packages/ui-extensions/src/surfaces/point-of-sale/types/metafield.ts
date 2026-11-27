@@ -31,7 +31,9 @@ export interface CartMetafield {
  * @publicDocs
  */
 export interface MetafieldInput {
-  /** The name of the metafield. */
+  /**
+   * The name of the metafield. POS shows a line item metafield in the cart as `key: value`, unless the key starts with `_` or the value is empty. See `applyMetafieldChange()`.
+   */
   key: string;
 
   /**

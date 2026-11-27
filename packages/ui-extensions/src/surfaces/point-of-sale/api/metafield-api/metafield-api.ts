@@ -34,11 +34,13 @@ export interface MetafieldApi {
   /**
    * Creates, updates, or removes one metafield on the cart or on one of its line items. Resolves with the result of the change. Only available on the targets that have the Cart API; see `MetafieldApi` for the list. This is the same method, with the same change and result types, as [`applyMetafieldChange()` in checkout UI extensions](https://shopify.dev/docs/api/checkout-ui-extensions/latest/apis/metafields).
    *
-   * - A change without a `namespace` uses the app-reserved namespace (`$app`) of the app that owns the extension. Values in an app-reserved namespace are only visible to that app.
+   * - A change without a `namespace` uses the app-reserved namespace (`$app`) of the app that owns the extension. Other apps can't read values in an app-reserved namespace.
    * - Line item changes (`updateCartLineMetafield`, `removeCartLineMetafield`) are available on line items being sold, including the new items of an exchange. They return an error for line items being returned.
    * - Cart changes (`updateCartMetafield`, `removeCartMetafield`) are only available in `'Checkout'` carts. They return an error in `'Return'` and `'Exchange'` carts.
    * - On a sale, a value is copied to the order or its line item only when a matching order or order line item metafield definition has the [cart to order copyable](https://shopify.dev/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability enabled. Other values stay on the cart, where [Shopify Functions](https://shopify.dev/docs/apps/build/functions) can read them during checkout.
    * - On an exchange, the values of each new line item are always copied to the order line item it creates.
+   * - POS shows each line item metafield under its line item in the cart, as `key: value`, in every namespace, the app-reserved namespace included. It doesn't show a metafield whose key starts with `_` or whose value is empty. These are the rules that POS already uses for line item properties.
+   * - Use a key that starts with `_` for a value that staff don't need to see, such as an internal ID. This hides the value from staff in the cart, not from other apps: in a shared namespace, such as `custom`, other apps' extensions can still read it. POS still sends the value with the sale, and the rules above decide whether it's copied to the order.
    *
    * This method doesn't reject. A change that can't be applied resolves with an `error` result, and the cart is left unchanged.
    *
