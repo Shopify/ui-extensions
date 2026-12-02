@@ -20,6 +20,7 @@ export type {StandardApi} from './api/standard/standard-api';
 export type {
   ExtensionApi,
   ExtensionApiContent,
+  ExtensionCapability,
 } from './api/extension-api/extension-api';
 export type {ActionTargetApi} from './api/action-target-api/action-target-api';
 export type {DataTargetApi} from './api/data-target-api/data-target-api';

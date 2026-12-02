@@ -1,4 +1,15 @@
-import type {ApiVersion} from '../../../../shared';
+import type {ApiVersion, ReadonlySignalLike} from '../../../../shared';
+
+/**
+ * A capability that the merchant and Shopify can grant a POS UI extension.
+ *
+ * - `block_checkout`: The merchant allowed this extension to block the
+ *   checkout flow, for cart and payment validations. Whether an event can
+ *   block still depends on its own `blocking` declaration.
+ *
+ * @private
+ */
+export type ExtensionCapability = 'block_checkout';
 
 /**
  * The Extension API lets you read metadata about the currently running
@@ -57,6 +68,30 @@ export interface ExtensionApiContent<T> {
    * @example 'restaurant-table-manager-2', 'casa-loyalty-493'
    */
   version?: string;
+  /**
+   * The capabilities that the merchant and Shopify currently grant this
+   * extension. The value is the same on every target of the extension, is
+   * always an array (never `undefined`), and can change while the extension
+   * runs, so subscribe to it.
+   *
+   * It's informational. POS enforces blocking itself, so reading or ignoring
+   * it changes nothing that POS does.
+   *
+   * - `[]`: the extension has no granted capabilities.
+   * - `'block_checkout'`: the extension declares at least one intercept with
+   *   `blocking = true`, and the merchant allowed the app to block checkout.
+   *   It covers the checkout flow, not each event: an event that doesn't
+   *   declare blocking still can't return a blocking `ERROR`.
+   *
+   * Return the same validation results whether or not `block_checkout` is
+   * granted. Without it, POS shows the `ERROR` validations of blocking events
+   * as non-blocking.
+   *
+   * Available from API version 2027-01.
+   *
+   * @private
+   */
+  capabilities: ReadonlySignalLike<ExtensionCapability[]>;
 }
 
 /**
