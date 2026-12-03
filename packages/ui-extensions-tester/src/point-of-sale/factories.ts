@@ -30,6 +30,7 @@ import type {
   Money,
   CartValidationsEventData,
   PaymentValidationsEventData,
+  ExtensionCapability,
 } from '@shopify/ui-extensions/point-of-sale';
 
 import {createReadonlySignalLike} from '../mocks/signals';
@@ -127,6 +128,10 @@ function createMockBaseEventData() {
   };
 }
 
+function createExtensionCapabilities() {
+  return createReadonlySignalLike<ExtensionCapability[]>([]);
+}
+
 function createMockStandardApi<T extends RenderExtensionTarget>(
   target: T,
 ): StandardApi<T> {
@@ -135,6 +140,7 @@ function createMockStandardApi<T extends RenderExtensionTarget>(
     extension: {
       apiVersion: '2026-04',
       target,
+      capabilities: createExtensionCapabilities(),
     },
     i18n: createMockI18n(),
     appEvents: {emit: async () => ({success: true})},
@@ -562,6 +568,7 @@ function createDataTargetMock<T extends ExtensionTarget>(
     extension: {
       apiVersion: '2026-04',
       target,
+      capabilities: createExtensionCapabilities(),
     },
     i18n: createMockI18n(),
     appEvents: {emit: async () => ({success: true})},
