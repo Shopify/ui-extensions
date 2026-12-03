@@ -16,6 +16,10 @@ For targets using the Session API in 2026-10, the mock exposes `session.staffMem
 
 `session.currentSession.staffMemberId` is no longer exposed. Receipt header and footer targets retain their separate `session.staffMemberId` snapshot, which defaults to `1`.
 
+## Mocking extension capabilities
+
+For POS targets, the mock exposes `extension.capabilities.value` with a default of `[]`, meaning no capabilities are granted. Set `extension.shopify.extension.capabilities.value` before rendering to test a granted capability, such as `['block_checkout']`.
+
 ## 🛒 Mocking cart line items
 
 Use `createCartLineItem()` to build POS cart line data, then assign it to the cart mock:
