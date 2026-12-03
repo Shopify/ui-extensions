@@ -70,9 +70,8 @@ export interface ExtensionApiContent<T> {
   version?: string;
   /**
    * The capabilities that the merchant and Shopify currently grant this
-   * extension. The value is the same on every target of the extension, is
-   * always an array (never `undefined`), and can change while the extension
-   * runs, so subscribe to it.
+   * extension. The value is the same on every target of the extension and can
+   * change while the extension runs, so subscribe to it.
    *
    * It's informational. POS enforces blocking itself, so reading or ignoring
    * it changes nothing that POS does.
@@ -86,8 +85,6 @@ export interface ExtensionApiContent<T> {
    * Return the same validation results whether or not `block_checkout` is
    * granted. Without it, POS shows the `ERROR` validations of blocking events
    * as non-blocking.
-   *
-   * Available from API version 2027-01.
    *
    * @private
    */
