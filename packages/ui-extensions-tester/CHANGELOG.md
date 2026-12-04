@@ -1,5 +1,14 @@
 # @shopify/ui-extensions-tester
 
+## 2026.10.3
+
+### Patch Changes
+
+- [#4831](https://github.com/Shopify/ui-extensions/pull/4831) [`8b0656f`](https://github.com/Shopify/ui-extensions/commit/8b0656f353fe5bc2b5fbb6780d2c3acdacc9a93d) Thanks [@rcaplanshopify](https://github.com/rcaplanshopify)! - Remove `localization.acceptedAddressInputFieldsForCountry` from the 2026-10 checkout `Localization` API, and the tester's `createAcceptedAddressInputFieldsForCountry` mock. Checkout is removing the method from every API version. `localization.country.acceptedAddressInputFields` still lists the address inputs of the buyer's country.
+
+- Updated dependencies [[`6a21417`](https://github.com/Shopify/ui-extensions/commit/6a21417b245a59fcc32ced2292dca4c0a6abf1fb), [`2b6e109`](https://github.com/Shopify/ui-extensions/commit/2b6e109d4c667067f10a98c0cee8c1cfdc6d1848), [`8b0656f`](https://github.com/Shopify/ui-extensions/commit/8b0656f353fe5bc2b5fbb6780d2c3acdacc9a93d), [`2e47423`](https://github.com/Shopify/ui-extensions/commit/2e4742323640940dd29650754cb4e0e14dd2d6c5), [`0f1e8df`](https://github.com/Shopify/ui-extensions/commit/0f1e8dff96eec4df7140cfee1034f330061bfa90)]:
+  - @shopify/ui-extensions@2026.10.3
+
 ## 2026.10.2
 
 ### Patch Changes
