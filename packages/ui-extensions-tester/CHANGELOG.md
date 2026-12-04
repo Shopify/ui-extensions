@@ -1,5 +1,18 @@
 # @shopify/ui-extensions-tester
 
+## 2027.1.0-rc.8
+
+### Minor Changes
+
+- [#4830](https://github.com/Shopify/ui-extensions/pull/4830) [`27f446c`](https://github.com/Shopify/ui-extensions/commit/27f446c6998666c20139348dfd50a0619772c9a6) Thanks [@vctrchu](https://github.com/vctrchu)! - Add required `shopify.extension.capabilities` (`ReadonlySignalLike<ExtensionCapability[]>`) and `ExtensionCapability` (`'block_checkout'`) to the POS UI extension API across all targets, along with `@shopify/ui-extensions-tester` mock defaults.
+
+### Patch Changes
+
+- [#4832](https://github.com/Shopify/ui-extensions/pull/4832) [`f79e22d`](https://github.com/Shopify/ui-extensions/commit/f79e22d74babcdcf0c064ea944ac85cd9bfd8502) Thanks [@rcaplanshopify](https://github.com/rcaplanshopify)! - Remove `localization.acceptedAddressInputFieldsForCountry` from the 2027-01 checkout `Localization` API, and the tester's `createAcceptedAddressInputFieldsForCountry` mock. Checkout is removing the method from every API version. `localization.country.acceptedAddressInputFields` still lists the address inputs of the buyer's country.
+
+- Updated dependencies [[`dcd0da6`](https://github.com/Shopify/ui-extensions/commit/dcd0da62714e117dfb397522cdadeb25138e4600), [`27f446c`](https://github.com/Shopify/ui-extensions/commit/27f446c6998666c20139348dfd50a0619772c9a6), [`f79e22d`](https://github.com/Shopify/ui-extensions/commit/f79e22d74babcdcf0c064ea944ac85cd9bfd8502), [`e1fe717`](https://github.com/Shopify/ui-extensions/commit/e1fe71716b5b3dcc932d04abfc1baf99feb50043)]:
+  - @shopify/ui-extensions@2027.1.0-rc.8
+
 ## 2027.1.0-rc.7
 
 ### Patch Changes
