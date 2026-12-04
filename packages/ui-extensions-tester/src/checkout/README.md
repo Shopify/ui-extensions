@@ -76,24 +76,19 @@ extension.shopify.storage = createStorage({
 
 ## 🏠 Mocking accepted address input fields
 
-By default, `localization.acceptedAddressInputFieldsForCountry()` resolves the flat address input fields for every country, and `localization.country` carries the same list. The address autocomplete `suggest` and `format-suggestion` targets also carry it as `target.acceptedAddressInputFields`. Use `createAcceptedAddressInputFieldsForCountry()` to model countries with extended address fields:
+By default, `localization.country` carries the flat address input fields as `acceptedAddressInputFields`. The address autocomplete `suggest` and `format-suggestion` targets also carry them as `target.acceptedAddressInputFields`. Set `localization.country` to model a country with extended address fields:
 
 ```ts
-import {
-  createAcceptedAddressInputFieldsForCountry,
-  FLAT_ADDRESS_INPUT_FIELDS,
-} from '@shopify/ui-extensions-tester/checkout';
+import {FLAT_ADDRESS_INPUT_FIELDS} from '@shopify/ui-extensions-tester/checkout';
 
-extension.shopify.localization.acceptedAddressInputFieldsForCountry =
-  createAcceptedAddressInputFieldsForCountry({
-    BR: [
-      ...FLAT_ADDRESS_INPUT_FIELDS,
-      'streetName',
-      'streetNumber',
-    ],
-    // Excluded by shipping restrictions
-    CU: [],
-  });
+extension.shopify.localization.country.value = {
+  isoCode: 'BR',
+  acceptedAddressInputFields: [
+    ...FLAT_ADDRESS_INPUT_FIELDS,
+    'streetName',
+    'streetNumber',
+  ],
+};
 ```
 
 ## 🔒 Mocking mutation return values
@@ -154,10 +149,6 @@ Creates a mock `PickupLocationOption` with sensible defaults.
 ### `createStorage(initialEntries?)`
 
 Creates a mock `Storage` instance. Optionally accepts a `Record<string, unknown>` of initial entries.
-
-### `createAcceptedAddressInputFieldsForCountry(overrides?)`
-
-Creates a mock `localization.acceptedAddressInputFieldsForCountry`. It resolves `FLAT_ADDRESS_INPUT_FIELDS` for every country unless `overrides` maps the country code to another list. An empty list models a country that shipping restrictions exclude.
 
 ### `FLAT_ADDRESS_INPUT_FIELDS`
 
