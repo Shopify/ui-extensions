@@ -1,7 +1,5 @@
 import type {
   AcceptedAddressInputField,
-  CountryCode,
-  Localization,
   CartLine,
   Storage,
   ShippingOption,
@@ -132,21 +130,6 @@ export const FLAT_ADDRESS_INPUT_FIELDS: ReadonlyArray<AcceptedAddressInputField>
     'countryCode',
     'phone',
   ];
-
-/**
- * Creates a mock `localization.acceptedAddressInputFieldsForCountry`.
- *
- * Resolves the flat address input fields for every country unless
- * `overrides` lists other fields for it. An empty list models a country
- * that shipping restrictions exclude.
- */
-export function createAcceptedAddressInputFieldsForCountry(
-  overrides?: Partial<Record<CountryCode, AcceptedAddressInputField[]>>,
-): Localization['acceptedAddressInputFieldsForCountry'] {
-  return async (countryCode) => [
-    ...(overrides?.[countryCode] ?? FLAT_ADDRESS_INPUT_FIELDS),
-  ];
-}
 
 /**
  * Maps each checkout mutation API name to its result type,
