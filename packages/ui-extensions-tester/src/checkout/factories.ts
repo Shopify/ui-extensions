@@ -24,7 +24,6 @@ import {
   createPickupLocationOption,
   createStorage,
   createResult,
-  createAcceptedAddressInputFieldsForCountry,
   FLAT_ADDRESS_INPUT_FIELDS,
 } from './index';
 
@@ -110,8 +109,6 @@ function createMockStandardApi<T extends ExtensionTarget>(
         isoCode: 'US' as const,
         acceptedAddressInputFields: [...FLAT_ADDRESS_INPUT_FIELDS],
       }),
-      acceptedAddressInputFieldsForCountry:
-        createAcceptedAddressInputFieldsForCountry(),
       market: createSubscribableSignalLike(undefined),
     },
     note: createSubscribableSignalLike(undefined),
