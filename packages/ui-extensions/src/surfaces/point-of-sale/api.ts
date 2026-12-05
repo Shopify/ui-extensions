@@ -1,4 +1,13 @@
 export type {
+  AppEventAttributeValue,
+  AppEventAttributes,
+  AppEventEmitResult,
+  AppEvents,
+} from '../../shared';
+
+export type {AppEventsApi} from './api/app-events-api/app-events-api';
+
+export type {
   CartApi,
   CartDiscountType,
   CartApiContent,

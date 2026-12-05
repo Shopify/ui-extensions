@@ -20,6 +20,10 @@ For targets using the Session API in 2026-10, the mock exposes `session.staffMem
 
 For POS targets, the mock exposes `extension.capabilities.value` with a default of `[]`, meaning no capabilities are granted. Set `extension.shopify.extension.capabilities.value` before rendering to test a granted capability, such as `['block_checkout']`.
 
+## Mocking app events
+
+The tester mocks `shopify.appEvents.emit()` for POS render and action targets and for `pos.app.ready.data`. It resolves with `{success: true}` without sending an event. Override `emit` to test an error result. Receipt targets have no `appEvents` mock.
+
 ## 🛒 Mocking cart line items
 
 Use `createCartLineItem()` to build POS cart line data, then assign it to the cart mock:
