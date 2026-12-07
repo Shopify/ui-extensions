@@ -47,3 +47,13 @@ describe('address autocomplete factories', () => {
     );
   });
 });
+
+describe('checkout cart metafields factory', () => {
+  it('gives getCartMetafields an empty list by default', () => {
+    const api = createMockCheckoutTargetApi('purchase.checkout.block.render');
+
+    expect(
+      api.getCartMetafields([{namespace: 'custom', key: 'gift_message'}]).value,
+    ).toStrictEqual([]);
+  });
+});

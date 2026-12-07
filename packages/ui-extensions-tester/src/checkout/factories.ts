@@ -70,6 +70,7 @@ function createMockStandardApi<T extends ExtensionTarget>(
       notes: {canUpdateNote: true},
     }),
     appMetafields: createSubscribableSignalLike([]),
+    getCartMetafields: () => createSubscribableSignalLike([]),
     attributes: createSubscribableSignalLike([]),
     availablePaymentOptions: createSubscribableSignalLike([]),
     buyerJourney: {

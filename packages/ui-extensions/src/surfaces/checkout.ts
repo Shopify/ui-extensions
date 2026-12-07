@@ -6,6 +6,7 @@ export type {
   Capability,
   CartCost,
   CartMetafield,
+  CartMetafieldIdentifier,
   CartLineCost,
   CheckoutSettings,
   Customer,

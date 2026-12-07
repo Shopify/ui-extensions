@@ -91,6 +91,30 @@ extension.shopify.localization.country.value = {
 };
 ```
 
+## 🏷️ Mocking cart metafields
+
+By default, `getCartMetafields()` returns a signal holding an empty list. Replace it to return the cart metafields your extension reads:
+
+```ts
+const metafields = [
+  {
+    namespace: 'custom',
+    key: 'gift_message',
+    value: 'Happy birthday!',
+    type: 'single_line_text_field',
+  },
+];
+
+extension.shopify.getCartMetafields = vi.fn(
+  () => ({
+    value: metafields,
+    current: metafields,
+    subscribe: () => () => {},
+    destroy: async () => {},
+  }),
+);
+```
+
 ## 🔒 Mocking mutation return values
 
 Replace any mutation function with a `vi.fn()` and use `createResult()` to build a typed return value. The first argument is the mutation API name; the second is an optional result override (defaults to `{type: 'success'}`).

@@ -7,6 +7,7 @@ export * from './buyer-journey';
 export * from './capabilities';
 export * from './cart-line-target';
 export * from './cart-lines';
+export * from './cart-metafields';
 export * from './checkout-settings';
 export * from './checkout-token';
 export * from './cost';
