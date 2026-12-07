@@ -1,6 +1,7 @@
 import type {
   AcceptedAddressInputField,
   CartLine,
+  CartMetafield,
   Storage,
   ShippingOption,
   PickupLocationOption,
@@ -9,8 +10,10 @@ import type {
   ExtensionTarget,
   RedeemableApi,
   PaymentOptionItemApi,
+  SubscribableSignalLike,
 } from '@shopify/ui-extensions/checkout';
 import {createMoney} from '../mocks/money';
+import {createSubscribableSignalLike} from '../mocks/signals';
 
 /**
  * Creates a mock `CartLine` with sensible defaults.
@@ -111,6 +114,21 @@ export function createStorage(
       delete store[key];
     },
   };
+}
+
+/**
+ * Creates the value that a mocked `getCartMetafields()` returns: a signal
+ * holding the given cart metafields.
+ *
+ * @example
+ * extension.shopify.getCartMetafields = vi.fn(() =>
+ *   createGetCartMetafieldsResult([giftMessageMetafield]),
+ * );
+ */
+export function createGetCartMetafieldsResult(
+  cartMetafields: CartMetafield[] = [],
+): SubscribableSignalLike<CartMetafield[]> {
+  return createSubscribableSignalLike(cartMetafields);
 }
 
 /**

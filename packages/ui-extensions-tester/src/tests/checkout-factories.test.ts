@@ -1,5 +1,6 @@
 import type {AcceptedAddressInputField} from '@shopify/ui-extensions/checkout';
 
+import {createGetCartMetafieldsResult} from '../checkout';
 import {createMockCheckoutTargetApi} from '../checkout/factories';
 
 const FLAT_ADDRESS_INPUT_FIELDS: AcceptedAddressInputField[] = [
@@ -57,5 +58,34 @@ describe('address autocomplete factories', () => {
     expect(api.target.acceptedAddressInputFields).toStrictEqual(
       FLAT_ADDRESS_INPUT_FIELDS,
     );
+  });
+});
+
+describe('checkout cart metafields factory', () => {
+  it('gives getCartMetafields an empty list by default', () => {
+    const api = createMockCheckoutTargetApi('purchase.checkout.block.render');
+
+    expect(
+      api.getCartMetafields([{namespace: 'custom', key: 'gift_message'}]).value,
+    ).toStrictEqual([]);
+  });
+
+  it('returns the cart metafields of a createGetCartMetafieldsResult mock', () => {
+    const api = createMockCheckoutTargetApi('purchase.checkout.block.render');
+    const giftMessage = {
+      namespace: 'custom',
+      key: 'gift_message',
+      value: 'Happy birthday!',
+      type: 'single_line_text_field',
+    };
+    const identifiers = [{namespace: 'custom', key: 'gift_message'}];
+    const getCartMetafields = jest
+      .spyOn(api, 'getCartMetafields')
+      .mockReturnValue(createGetCartMetafieldsResult([giftMessage]));
+
+    expect(api.getCartMetafields(identifiers).value).toStrictEqual([
+      giftMessage,
+    ]);
+    expect(getCartMetafields).toHaveBeenCalledWith(identifiers);
   });
 });
