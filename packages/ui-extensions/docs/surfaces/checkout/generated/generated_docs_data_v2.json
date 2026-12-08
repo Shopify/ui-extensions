@@ -5680,13 +5680,109 @@
       "value": "export interface MetafieldUpdateCartChange {\n  /**\n   * Identifies this as a cart metafield creation or update. Set this when creating a change to set a metafield value.\n   */\n  type: 'updateCartMetafield';\n\n  /**\n   * The metafield data to set on the cart. If a metafield with this key and namespace already exists, then its value is replaced.\n   */\n  metafield: {\n    /** The name of the metafield to update. */\n    key: string;\n\n    /** The namespace of the metafield to update. */\n    namespace?: string;\n\n    /** The new information to store in the metafield. */\n    value: string;\n\n    /**\n     * The metafield’s information type.\n     * See the [metafield types documentation](/docs/apps/build/custom-data/metafields/list-of-data-types) for a list of supported types.\n     */\n    type: string;\n  };\n}"
     }
   },
+  "MetafieldRemoveCartLineChange": {
+    "src/surfaces/checkout/api/checkout/checkout.ts": {
+      "filePath": "src/surfaces/checkout/api/checkout/checkout.ts",
+      "name": "MetafieldRemoveCartLineChange",
+      "description": "Removes a [metafield](/docs/apps/build/custom-data/metafields) from a cart line. Pass this to `applyMetafieldChange()` to delete a line metafield by key and namespace.",
+      "isPublicDocs": true,
+      "members": [
+        {
+          "filePath": "src/surfaces/checkout/api/checkout/checkout.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "key",
+          "value": "string",
+          "description": "The name of the metafield to remove."
+        },
+        {
+          "filePath": "src/surfaces/checkout/api/checkout/checkout.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "lineId",
+          "value": "string",
+          "description": "The `id` of the [cart line](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-lines#properties-propertydetail-lines) to remove the metafield from. Look up the current ID from `lines` before calling, because cart line IDs aren't stable. If one item appears as several cart lines, those lines share their metafields, and the change applies to all of them.",
+          "examples": [
+            {
+              "title": "Example",
+              "description": "",
+              "tabs": [
+                {
+                  "code": "'gid://shopify/CartLine/123'",
+                  "title": "Example"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "filePath": "src/surfaces/checkout/api/checkout/checkout.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "namespace",
+          "value": "string",
+          "description": "The namespace of the metafield to remove.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/checkout/api/checkout/checkout.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "type",
+          "value": "'removeCartLineMetafield'",
+          "description": "Identifies this as a cart line metafield removal."
+        }
+      ],
+      "value": "export interface MetafieldRemoveCartLineChange {\n  /**\n   * Identifies this as a cart line metafield removal.\n   */\n  type: 'removeCartLineMetafield';\n\n  /**\n   * The `id` of the [cart line](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-lines#properties-propertydetail-lines) to remove the metafield from. Look up the current ID from `lines` before calling, because cart line IDs aren't stable. If one item appears as several cart lines, those lines share their metafields, and the change applies to all of them.\n   * @example 'gid://shopify/CartLine/123'\n   */\n  lineId: string;\n\n  /**\n   * The name of the metafield to remove.\n   */\n  key: string;\n\n  /**\n   * The namespace of the metafield to remove.\n   */\n  namespace?: string;\n}"
+    }
+  },
+  "MetafieldUpdateCartLineChange": {
+    "src/surfaces/checkout/api/checkout/checkout.ts": {
+      "filePath": "src/surfaces/checkout/api/checkout/checkout.ts",
+      "name": "MetafieldUpdateCartLineChange",
+      "description": "Creates or updates a [metafield](/docs/apps/build/custom-data/metafields) on a cart line. Pass this to `applyMetafieldChange()` to set a line metafield value.",
+      "isPublicDocs": true,
+      "members": [
+        {
+          "filePath": "src/surfaces/checkout/api/checkout/checkout.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "lineId",
+          "value": "string",
+          "description": "The `id` of the [cart line](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-lines#properties-propertydetail-lines) to set the metafield on. Look up the current ID from `lines` before calling, because cart line IDs aren't stable. If one item appears as several cart lines, those lines share their metafields, and the change applies to all of them.",
+          "examples": [
+            {
+              "title": "Example",
+              "description": "",
+              "tabs": [
+                {
+                  "code": "'gid://shopify/CartLine/123'",
+                  "title": "Example"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "filePath": "src/surfaces/checkout/api/checkout/checkout.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "metafield",
+          "value": "{ key: string; namespace?: string; value: string; type: string; }",
+          "description": "The metafield data to set on the cart line. If a metafield with this key and namespace already exists on the line, then its value is replaced."
+        },
+        {
+          "filePath": "src/surfaces/checkout/api/checkout/checkout.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "type",
+          "value": "'updateCartLineMetafield'",
+          "description": "Identifies this as a cart line metafield update."
+        }
+      ],
+      "value": "export interface MetafieldUpdateCartLineChange {\n  /**\n   * Identifies this as a cart line metafield update.\n   */\n  type: 'updateCartLineMetafield';\n\n  /**\n   * The `id` of the [cart line](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-lines#properties-propertydetail-lines) to set the metafield on. Look up the current ID from `lines` before calling, because cart line IDs aren't stable. If one item appears as several cart lines, those lines share their metafields, and the change applies to all of them.\n   * @example 'gid://shopify/CartLine/123'\n   */\n  lineId: string;\n\n  /**\n   * The metafield data to set on the cart line. If a metafield with this key and namespace already exists on the line, then its value is replaced.\n   */\n  metafield: {\n    /** The name of the metafield to update. */\n    key: string;\n\n    /** The namespace of the metafield to update. */\n    namespace?: string;\n\n    /** The new information to store in the metafield. */\n    value: string;\n\n    /**\n     * The metafield’s information type.\n     * See the [metafield types documentation](/docs/apps/build/custom-data/metafields/list-of-data-types) for a list of supported types.\n     */\n    type: string;\n  };\n}"
+    }
+  },
   "MetafieldChange": {
     "src/surfaces/checkout/api/checkout/checkout.ts": {
       "filePath": "src/surfaces/checkout/api/checkout/checkout.ts",
       "syntaxKind": "TypeAliasDeclaration",
       "name": "MetafieldChange",
-      "value": "MetafieldRemoveCartChange | MetafieldUpdateCartChange",
-      "description": "The input for `applyMetafieldChange()`. Use the `type` property to specify the operation.\n\n- `MetafieldRemoveCartChange` (`type: 'removeCartMetafield'`): Removes an existing cart [metafield](/docs/apps/build/custom-data/metafields).\n- `MetafieldUpdateCartChange` (`type: 'updateCartMetafield'`): Creates or updates a cart metafield.",
+      "value": "MetafieldRemoveCartChange | MetafieldUpdateCartChange | MetafieldRemoveCartLineChange | MetafieldUpdateCartLineChange",
+      "description": "The input for `applyMetafieldChange()`. Use the `type` property to specify the operation.\n\n- `MetafieldRemoveCartChange` (`type: 'removeCartMetafield'`): Removes an existing cart [metafield](/docs/apps/build/custom-data/metafields).\n- `MetafieldUpdateCartChange` (`type: 'updateCartMetafield'`): Creates or updates a cart metafield.\n- `MetafieldRemoveCartLineChange` (`type: 'removeCartLineMetafield'`): Removes a metafield from a cart line.\n- `MetafieldUpdateCartLineChange` (`type: 'updateCartLineMetafield'`): Creates or updates a metafield on a cart line.",
       "isPublicDocs": true
     }
   },
@@ -5955,7 +6051,7 @@
           "syntaxKind": "MethodSignature",
           "name": "applyMetafieldChange",
           "value": "(change: MetafieldChange) => Promise<MetafieldChangeResult>",
-          "description": "Creates, updates, or removes a cart metafield on the checkout. On success, the [`metafields`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/metafields#properties-propertydetail-metafields) property updates to reflect the change.\n\nCart metafields are copied to order metafields at order creation time if there's a matching order metafield definition with the [`cart to order copyable`](/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability enabled.\n\n> Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `metafields.canSetCartMetafields` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay."
+          "description": "Creates, updates, or removes a cart metafield on the checkout. On success, the [`metafields`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/metafields#properties-propertydetail-metafields) property updates to reflect the change.\n\nCart metafields are copied to order metafields at order creation time if there's a matching order metafield definition with the [`cart to order copyable`](/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability enabled.\n\nCart line metafields (`updateCartLineMetafield` and `removeCartLineMetafield`) are copied the same way to the order line items created from the line, if there's a matching order line item metafield definition with the `cart to order copyable` capability enabled. Changing a line metafield also requires the cart instruction `lines.canUpdateCartLine`.\n\n> Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `metafields.canSetCartMetafields` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay."
         },
         {
           "filePath": "src/surfaces/checkout/api/checkout/checkout.ts",
@@ -5982,7 +6078,7 @@
           "isPrivate": true
         }
       ],
-      "value": "export interface CheckoutApi {\n  /**\n   * Updates or removes an attribute on the cart and checkout. On success, the\n   * [`attributes`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/attributes#properties-propertydetail-attributes) property updates to reflect the change.\n   *\n   * > Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `attributes.canUpdateAttributes` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.\n   *\n   * @deprecated Use cart metafields instead.\n   */\n  applyAttributeChange(change: AttributeChange): Promise<AttributeChangeResult>;\n\n  /**\n   * Adds, removes, or updates line items in the cart. The returned promise resolves when the change has been applied by the server, and the [`lines`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-lines#properties-propertydetail-lines) property updates with the new state.\n   *\n   * Accepts a single change per call. To make multiple changes, call this\n   * method separately for each one.\n   *\n   * > Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `lines.canAddCartLine` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.\n   */\n  applyCartLinesChange(change: CartLineChange): Promise<CartLineChangeResult>;\n\n  /**\n   * Adds or removes a discount code on the checkout. The returned promise resolves when the change has been applied by the server, and the [`discountCodes`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/discounts#properties-propertydetail-discountcodes) property updates with the new state.\n   *\n   * > Caution:\n   * > See [security considerations](/docs/api/checkout-ui-extensions/{API_VERSION}/configuration#network-access) if your extension retrieves discount codes through a network call.\n   *\n   * > Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `discounts.canUpdateDiscountCodes` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.\n   */\n  applyDiscountCodeChange(\n    change: DiscountCodeChange,\n  ): Promise<DiscountCodeChangeResult>;\n\n  /**\n   * Adds or removes a gift card from the checkout. The returned promise resolves when the change has been applied by the server, and the [`appliedGiftCards`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/gift-cards#properties-propertydetail-appliedgiftcards) property updates with the new state.\n   *\n   * Unlike other write operations, gift card changes aren't gated by a cart\n   * instruction flag.\n   *\n   * > Caution:\n   * > See [security considerations](/docs/api/checkout-ui-extensions/{API_VERSION}/configuration#network-access) if your extension retrieves gift card codes through a network call.\n   *\n   * > Note: This method returns an error if the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.\n   */\n  applyGiftCardChange(change: GiftCardChange): Promise<GiftCardChangeResult>;\n\n  /**\n   * Creates, updates, or removes a cart metafield on the checkout. On success, the\n   * [`metafields`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/metafields#properties-propertydetail-metafields) property updates to reflect the change.\n   *\n   * Cart metafields are copied to order metafields at order creation time if there's a matching order metafield definition with the [`cart to order copyable`](/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability enabled.\n   *\n   * > Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `metafields.canSetCartMetafields` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.\n   */\n  applyMetafieldChange(change: MetafieldChange): Promise<MetafieldChangeResult>;\n\n  /**\n   * Sets or removes the buyer's note on the checkout. On success, the\n   * [`note`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/note#properties-propertydetail-note)\n   * property updates to reflect the change.\n   *\n   * > Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `notes.canUpdateNote` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.\n   */\n  applyNoteChange(change: NoteChange): Promise<NoteChangeResult>;\n\n  /**\n   * @private\n   */\n  experimentalIsShopAppStyle?: boolean;\n\n  /**\n   * Updates the buyer's shipping address on the checkout. The provided fields\n   * are merged into the existing address without prompting the buyer. On success,\n   * the `shippingAddress` property updates to reflect the change.\n   *\n   * > Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `delivery.canSelectCustomAddress` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.\n   *\n   * {% include /apps/checkout/privacy-icon.md %} Requires access to [protected customer data](/docs/apps/store/data-protection/protected-customer-data).\n   */\n  applyShippingAddressChange?(\n    change: ShippingAddressChange,\n  ): Promise<ShippingAddressChangeResult>;\n}"
+      "value": "export interface CheckoutApi {\n  /**\n   * Updates or removes an attribute on the cart and checkout. On success, the\n   * [`attributes`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/attributes#properties-propertydetail-attributes) property updates to reflect the change.\n   *\n   * > Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `attributes.canUpdateAttributes` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.\n   *\n   * @deprecated Use cart metafields instead.\n   */\n  applyAttributeChange(change: AttributeChange): Promise<AttributeChangeResult>;\n\n  /**\n   * Adds, removes, or updates line items in the cart. The returned promise resolves when the change has been applied by the server, and the [`lines`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-lines#properties-propertydetail-lines) property updates with the new state.\n   *\n   * Accepts a single change per call. To make multiple changes, call this\n   * method separately for each one.\n   *\n   * > Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `lines.canAddCartLine` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.\n   */\n  applyCartLinesChange(change: CartLineChange): Promise<CartLineChangeResult>;\n\n  /**\n   * Adds or removes a discount code on the checkout. The returned promise resolves when the change has been applied by the server, and the [`discountCodes`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/discounts#properties-propertydetail-discountcodes) property updates with the new state.\n   *\n   * > Caution:\n   * > See [security considerations](/docs/api/checkout-ui-extensions/{API_VERSION}/configuration#network-access) if your extension retrieves discount codes through a network call.\n   *\n   * > Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `discounts.canUpdateDiscountCodes` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.\n   */\n  applyDiscountCodeChange(\n    change: DiscountCodeChange,\n  ): Promise<DiscountCodeChangeResult>;\n\n  /**\n   * Adds or removes a gift card from the checkout. The returned promise resolves when the change has been applied by the server, and the [`appliedGiftCards`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/gift-cards#properties-propertydetail-appliedgiftcards) property updates with the new state.\n   *\n   * Unlike other write operations, gift card changes aren't gated by a cart\n   * instruction flag.\n   *\n   * > Caution:\n   * > See [security considerations](/docs/api/checkout-ui-extensions/{API_VERSION}/configuration#network-access) if your extension retrieves gift card codes through a network call.\n   *\n   * > Note: This method returns an error if the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.\n   */\n  applyGiftCardChange(change: GiftCardChange): Promise<GiftCardChangeResult>;\n\n  /**\n   * Creates, updates, or removes a cart metafield on the checkout. On success, the\n   * [`metafields`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/metafields#properties-propertydetail-metafields) property updates to reflect the change.\n   *\n   * Cart metafields are copied to order metafields at order creation time if there's a matching order metafield definition with the [`cart to order copyable`](/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability enabled.\n   *\n   * Cart line metafields (`updateCartLineMetafield` and `removeCartLineMetafield`) are copied the same way to the order line items created from the line, if there's a matching order line item metafield definition with the `cart to order copyable` capability enabled. Changing a line metafield also requires the cart instruction `lines.canUpdateCartLine`.\n   *\n   * > Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `metafields.canSetCartMetafields` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.\n   */\n  applyMetafieldChange(change: MetafieldChange): Promise<MetafieldChangeResult>;\n\n  /**\n   * Sets or removes the buyer's note on the checkout. On success, the\n   * [`note`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/note#properties-propertydetail-note)\n   * property updates to reflect the change.\n   *\n   * > Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `notes.canUpdateNote` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.\n   */\n  applyNoteChange(change: NoteChange): Promise<NoteChangeResult>;\n\n  /**\n   * @private\n   */\n  experimentalIsShopAppStyle?: boolean;\n\n  /**\n   * Updates the buyer's shipping address on the checkout. The provided fields\n   * are merged into the existing address without prompting the buyer. On success,\n   * the `shippingAddress` property updates to reflect the change.\n   *\n   * > Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `delivery.canSelectCustomAddress` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.\n   *\n   * {% include /apps/checkout/privacy-icon.md %} Requires access to [protected customer data](/docs/apps/store/data-protection/protected-customer-data).\n   */\n  applyShippingAddressChange?(\n    change: ShippingAddressChange,\n  ): Promise<ShippingAddressChangeResult>;\n}"
     }
   },
   "OrderConfirmation": {
@@ -8885,7 +8981,7 @@
           "syntaxKind": "MethodSignature",
           "name": "applyMetafieldChange",
           "value": "(change: MetafieldChange) => Promise<MetafieldChangeResult>",
-          "description": "Creates, updates, or removes a cart metafield on the checkout. On success, the [`metafields`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/metafields#properties-propertydetail-metafields) property updates to reflect the change.\n\nCart metafields are copied to order metafields at order creation time if there's a matching order metafield definition with the [`cart to order copyable`](/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability enabled.\n\n> Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `metafields.canSetCartMetafields` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay."
+          "description": "Creates, updates, or removes a cart metafield on the checkout. On success, the [`metafields`](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/metafields#properties-propertydetail-metafields) property updates to reflect the change.\n\nCart metafields are copied to order metafields at order creation time if there's a matching order metafield definition with the [`cart to order copyable`](/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability enabled.\n\nCart line metafields (`updateCartLineMetafield` and `removeCartLineMetafield`) are copied the same way to the order line items created from the line, if there's a matching order line item metafield definition with the `cart to order copyable` capability enabled. Changing a line metafield also requires the cart instruction `lines.canUpdateCartLine`.\n\n> Note: This method returns an error if the [cart instruction](/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `metafields.canSetCartMetafields` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay."
         }
       ],
       "value": "export interface Docs_Checkout_MetafieldsApi\n  extends Pick<CheckoutApi, 'applyMetafieldChange'> {}"

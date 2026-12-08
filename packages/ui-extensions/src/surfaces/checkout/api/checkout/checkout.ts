@@ -512,15 +512,83 @@ export interface MetafieldUpdateCartChange {
 }
 
 /**
+ * Removes a [metafield](https://shopify.dev/docs/apps/build/custom-data/metafields) from a cart line. Pass this to `applyMetafieldChange()` to delete a line metafield by key and namespace.
+ * @publicDocs
+ */
+export interface MetafieldRemoveCartLineChange {
+  /**
+   * Identifies this as a cart line metafield removal.
+   */
+  type: 'removeCartLineMetafield';
+
+  /**
+   * The `id` of the [cart line](https://shopify.dev/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-lines#properties-propertydetail-lines) to remove the metafield from. Look up the current ID from `lines` before calling, because cart line IDs aren't stable. If one item appears as several cart lines, those lines share their metafields, and the change applies to all of them.
+   * @example 'gid://shopify/CartLine/123'
+   */
+  lineId: string;
+
+  /**
+   * The name of the metafield to remove.
+   */
+  key: string;
+
+  /**
+   * The namespace of the metafield to remove.
+   */
+  namespace?: string;
+}
+
+/**
+ * Creates or updates a [metafield](https://shopify.dev/docs/apps/build/custom-data/metafields) on a cart line. Pass this to `applyMetafieldChange()` to set a line metafield value.
+ * @publicDocs
+ */
+export interface MetafieldUpdateCartLineChange {
+  /**
+   * Identifies this as a cart line metafield update.
+   */
+  type: 'updateCartLineMetafield';
+
+  /**
+   * The `id` of the [cart line](https://shopify.dev/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-lines#properties-propertydetail-lines) to set the metafield on. Look up the current ID from `lines` before calling, because cart line IDs aren't stable. If one item appears as several cart lines, those lines share their metafields, and the change applies to all of them.
+   * @example 'gid://shopify/CartLine/123'
+   */
+  lineId: string;
+
+  /**
+   * The metafield data to set on the cart line. If a metafield with this key and namespace already exists on the line, then its value is replaced.
+   */
+  metafield: {
+    /** The name of the metafield to update. */
+    key: string;
+
+    /** The namespace of the metafield to update. */
+    namespace?: string;
+
+    /** The new information to store in the metafield. */
+    value: string;
+
+    /**
+     * The metafield’s information type.
+     * See the [metafield types documentation](https://shopify.dev/docs/apps/build/custom-data/metafields/list-of-data-types) for a list of supported types.
+     */
+    type: string;
+  };
+}
+
+/**
  * The input for `applyMetafieldChange()`. Use the `type` property to specify the operation.
  *
  * - `MetafieldRemoveCartChange` (`type: 'removeCartMetafield'`): Removes an existing cart [metafield](https://shopify.dev/docs/apps/build/custom-data/metafields).
  * - `MetafieldUpdateCartChange` (`type: 'updateCartMetafield'`): Creates or updates a cart metafield.
+ * - `MetafieldRemoveCartLineChange` (`type: 'removeCartLineMetafield'`): Removes a metafield from a cart line.
+ * - `MetafieldUpdateCartLineChange` (`type: 'updateCartLineMetafield'`): Creates or updates a metafield on a cart line.
  * @publicDocs
  */
 export type MetafieldChange =
   | MetafieldRemoveCartChange
-  | MetafieldUpdateCartChange;
+  | MetafieldUpdateCartChange
+  | MetafieldRemoveCartLineChange
+  | MetafieldUpdateCartLineChange;
 
 /**
  * The result of a successful metafield change. The `type` property is `'success'`.
@@ -712,6 +780,8 @@ export interface CheckoutApi {
    * [`metafields`](https://shopify.dev/docs/api/checkout-ui-extensions/{API_VERSION}/apis/metafields#properties-propertydetail-metafields) property updates to reflect the change.
    *
    * Cart metafields are copied to order metafields at order creation time if there's a matching order metafield definition with the [`cart to order copyable`](https://shopify.dev/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability enabled.
+   *
+   * Cart line metafields (`updateCartLineMetafield` and `removeCartLineMetafield`) are copied the same way to the order line items created from the line, if there's a matching order line item metafield definition with the `cart to order copyable` capability enabled. Changing a line metafield also requires the cart instruction `lines.canUpdateCartLine`.
    *
    * > Note: This method returns an error if the [cart instruction](https://shopify.dev/docs/api/checkout-ui-extensions/{API_VERSION}/apis/cart-instructions#properties-propertydetail-instructions) `metafields.canSetCartMetafields` is false, or the buyer is using an accelerated checkout method, such as Apple Pay or Google Pay.
    */
