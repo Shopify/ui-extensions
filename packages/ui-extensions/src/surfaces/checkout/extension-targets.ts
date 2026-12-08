@@ -25,11 +25,23 @@ import type {
   AnyThankYouComponent,
 } from './shared';
 
-type BlockItemApi =
-  | {target?: never; isTargetSelected?: never; renderMode?: never}
-  | (CartLineItemApi & {isTargetSelected?: never; renderMode?: never})
-  | (PickupLocationItemApi & {renderMode?: never})
-  | ShippingOptionItemApi;
+interface NoBlockSlotApi {
+  target?: never;
+  isTargetSelected?: never;
+  renderMode?: never;
+  deliverySelectionGroups?: never;
+  isLocationFormVisible?: never;
+}
+
+type WithBlockSlot<Api> = Api & Omit<NoBlockSlotApi, keyof Api>;
+type BlockSlotApi =
+  | NoBlockSlotApi
+  | WithBlockSlot<CartLineItemApi>
+  | WithBlockSlot<ShippingOptionItemApi>
+  | WithBlockSlot<PickupLocationItemApi>
+  | WithBlockSlot<ShippingOptionListApi>
+  | WithBlockSlot<PickupLocationListApi>
+  | WithBlockSlot<PickupPointListApi>;
 
 /**
  * A UI extension will register for one or more extension targets using `shopify.extend()`.
@@ -185,7 +197,7 @@ export interface RenderExtensionTargets {
    * by [using a URL parameter](https://shopify.dev/docs/apps/checkout/best-practices/testing-ui-extensions#block-extension-targets).
    */
   'purchase.checkout.block.render': RenderExtension<
-    CheckoutApi & StandardApi<'purchase.checkout.block.render'> & BlockItemApi,
+    CheckoutApi & StandardApi<'purchase.checkout.block.render'> & BlockSlotApi,
     AnyCheckoutComponent
   >;
   /**
@@ -200,7 +212,7 @@ export interface RenderExtensionTargets {
    * @private
    */
   'Checkout::Dynamic::Render': RenderExtension<
-    CheckoutApi & StandardApi<'Checkout::Dynamic::Render'> & BlockItemApi,
+    CheckoutApi & StandardApi<'Checkout::Dynamic::Render'> & BlockSlotApi,
     AnyCheckoutComponent
   >;
   /**
