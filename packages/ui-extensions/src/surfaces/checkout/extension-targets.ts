@@ -25,6 +25,12 @@ import type {
   AnyThankYouComponent,
 } from './shared';
 
+type BlockItemApi =
+  | {target?: never; isTargetSelected?: never; renderMode?: never}
+  | (CartLineItemApi & {isTargetSelected?: never; renderMode?: never})
+  | (PickupLocationItemApi & {renderMode?: never})
+  | ShippingOptionItemApi;
+
 /**
  * A UI extension will register for one or more extension targets using `shopify.extend()`.
  * An extension target in a UI extension is a plain JavaScript function.
@@ -179,7 +185,7 @@ export interface RenderExtensionTargets {
    * by [using a URL parameter](https://shopify.dev/docs/apps/checkout/best-practices/testing-ui-extensions#block-extension-targets).
    */
   'purchase.checkout.block.render': RenderExtension<
-    CheckoutApi & StandardApi<'purchase.checkout.block.render'>,
+    CheckoutApi & StandardApi<'purchase.checkout.block.render'> & BlockItemApi,
     AnyCheckoutComponent
   >;
   /**
@@ -194,7 +200,7 @@ export interface RenderExtensionTargets {
    * @private
    */
   'Checkout::Dynamic::Render': RenderExtension<
-    CheckoutApi & StandardApi<'Checkout::Dynamic::Render'>,
+    CheckoutApi & StandardApi<'Checkout::Dynamic::Render'> & BlockItemApi,
     AnyCheckoutComponent
   >;
   /**
