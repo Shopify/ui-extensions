@@ -5184,7 +5184,7 @@
           "syntaxKind": "PropertySignature",
           "name": "paymentvalidations",
           "value": "PaymentValidationsEvent",
-          "description": "The event a `paymentvalidations` interceptor receives. Carries the tender attempt's payment method and amount; split payments produce one event per tender, each with its own amount."
+          "description": "The event a `paymentvalidations` interceptor receives. Carries the tender attempt's payment method and amount and, on a sale, a snapshot of the cart; split payments produce one event per tender, each with its own amount."
         }
       ],
       "value": "export interface ShopifyInterceptMap {\n  [POS_INTERCEPT_NAMES.CART_VALIDATIONS]: CartValidationsEvent;\n  [POS_INTERCEPT_NAMES.PAYMENT_VALIDATIONS]: PaymentValidationsEvent;\n}"
@@ -5219,7 +5219,7 @@
     "src/surfaces/point-of-sale/events.ts": {
       "filePath": "src/surfaces/point-of-sale/events.ts",
       "name": "PaymentValidationsEvent",
-      "description": "The event a `paymentvalidations` interceptor receives. Carries the tender attempt's payment method and amount; split payments produce one event per tender, each with its own amount.",
+      "description": "The event a `paymentvalidations` interceptor receives. Carries the tender attempt's payment method and amount and, on a sale, a snapshot of the cart; split payments produce one event per tender, each with its own amount.",
       "isPublicDocs": true,
       "members": [
         {
@@ -5227,7 +5227,15 @@
           "syntaxKind": "PropertySignature",
           "name": "amount",
           "value": "MoneyV2",
-          "description": "The cash amount received for this tender, in presentment currency."
+          "description": "The amount of this tender, in presentment currency."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/events.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "cart",
+          "value": "Cart",
+          "description": "A snapshot of the POS cart taken when this tender attempt's event was produced. A split payment sends a snapshot with each tender.\n\nOnly a sale can include it. It's `undefined` for returns, exchanges, and payments toward an existing order's balance, on POS versions that don't send it, and when POS can't read the cart. Check `cartType` before you rely on its contents.\n\nOnly available on API version `2027-01` and later.",
+          "isOptional": true
         },
         {
           "filePath": "src/surfaces/point-of-sale/events.ts",
@@ -5312,7 +5320,15 @@
           "syntaxKind": "PropertySignature",
           "name": "amount",
           "value": "MoneyV2",
-          "description": "The cash amount received for this tender, in presentment currency."
+          "description": "The amount of this tender, in presentment currency."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/events.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "cart",
+          "value": "Cart",
+          "description": "A snapshot of the POS cart taken when this tender attempt's event was produced. A split payment sends a snapshot with each tender.\n\nOnly a sale can include it. It's `undefined` for returns, exchanges, and payments toward an existing order's balance, on POS versions that don't send it, and when POS can't read the cart. Check `cartType` before you rely on its contents.\n\nOnly available on API version `2027-01` and later.",
+          "isOptional": true
         },
         {
           "filePath": "src/surfaces/point-of-sale/events.ts",
@@ -5322,7 +5338,7 @@
           "description": "The payment method staff selected."
         }
       ],
-      "value": "export interface PaymentValidationsEventData {\n  /** The payment method staff selected. */\n  readonly paymentMethod: InterceptedPaymentMethod;\n\n  /** The cash amount received for this tender, in presentment currency. */\n  readonly amount: MoneyV2;\n}"
+      "value": "export interface PaymentValidationsEventData {\n  /** The payment method staff selected. */\n  readonly paymentMethod: InterceptedPaymentMethod;\n\n  /** The amount of this tender, in presentment currency. */\n  readonly amount: MoneyV2;\n\n  /**\n   * A snapshot of the POS cart taken when this tender attempt's event was\n   * produced. A split payment sends a snapshot with each tender.\n   *\n   * Only a sale can include it. It's `undefined` for returns, exchanges, and\n   * payments toward an existing order's balance, on POS versions that don't\n   * send it, and when POS can't read the cart. Check `cartType` before you\n   * rely on its contents.\n   *\n   * Only available on API version `2027-01` and later.\n   */\n  readonly cart?: Cart;\n}"
     }
   },
   "CartTarget": {

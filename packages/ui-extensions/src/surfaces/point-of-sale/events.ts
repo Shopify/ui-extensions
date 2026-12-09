@@ -125,8 +125,8 @@ export interface InterceptedPaymentMethod {
 
 /**
  * The event a `paymentvalidations` interceptor receives. Carries the tender
- * attempt's payment method and amount; split payments produce one event per
- * tender, each with its own amount.
+ * attempt's payment method and amount and, on a sale, a snapshot of the cart;
+ * split payments produce one event per tender, each with its own amount.
  *
  * @publicDocs
  */
@@ -144,8 +144,21 @@ export interface PaymentValidationsEventData {
   /** The payment method staff selected. */
   readonly paymentMethod: InterceptedPaymentMethod;
 
-  /** The cash amount received for this tender, in presentment currency. */
+  /** The amount of this tender, in presentment currency. */
   readonly amount: MoneyV2;
+
+  /**
+   * A snapshot of the POS cart taken when this tender attempt's event was
+   * produced. A split payment sends a snapshot with each tender.
+   *
+   * Only a sale can include it. It's `undefined` for returns, exchanges, and
+   * payments toward an existing order's balance, on POS versions that don't
+   * send it, and when POS can't read the cart. Check `cartType` before you
+   * rely on its contents.
+   *
+   * Only available on API version `2027-01` and later.
+   */
+  readonly cart?: Cart;
 }
 
 /**
