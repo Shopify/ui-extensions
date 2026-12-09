@@ -2301,6 +2301,8 @@ export interface CartLinesCartInstructions {
    * Whether cart lines can be updated using `applyCartLinesChange()`. When
    * `false`, the checkout configuration doesn't allow updating lines.
    * Even when `true`, calls can still fail during accelerated checkout.
+   * When `false`, `applyMetafieldChange()` also rejects
+   * `updateCartLineMetafield` and `removeCartLineMetafield` changes.
    */
   canUpdateCartLine: boolean;
 }
