@@ -210,6 +210,21 @@ export interface OrderStatusLocalization {
    * @deprecated This `market` field will be removed in a future version of the API.
    */
   market: SubscribableSignalLike<Market | undefined>;
+
+  /**
+   * The resolved market metafields for the markets that the order was placed
+   * in. Only metafields that your extension requests with
+   * `owner_type = "MARKET"` in its
+   * [`shopify.extension.toml`](/docs/apps/build/customer-accounts/metafields#create-the-metafield-definition)
+   * file are returned.
+   *
+   * App owned metafields are supported and are returned using the `$app`
+   * format. The fully qualified reserved namespace format such as
+   * `app--{your-app-id}[--{optional-namespace}]` isn't supported.
+   * See [app owned metafields](/docs/apps/build/custom-data/ownership#reserved-prefixes)
+   * for more information.
+   */
+  marketsMetafields: SubscribableSignalLike<AppMetafield[]>;
 }
 
 /**
@@ -239,6 +254,9 @@ export interface OrderStatusApi<Target extends ExtensionTarget> {
    * a change in the merchandise items being purchased by the customer.
    *
    * App owned metafields are supported and are returned using the `$app` format. The fully qualified reserved namespace format such as `app--{your-app-id}[--{optional-namespace}]` is not supported. See [app owned metafields](/docs/apps/build/metafields#app-owned-metafields) for more information.
+   *
+   * Metafields that your extension requests with `owner_type = "MARKET"`
+   * aren't returned here. Use `localization.marketsMetafields` instead.
    *
    * {% include /apps/checkout/privacy-icon.md %} Requires level 1 access to [protected customer data](/docs/apps/store/data-protection/protected-customer-data) when accessing metafields attached to `customer`, `company`, or `companyLocation` resources.
    */
