@@ -5184,7 +5184,7 @@
           "syntaxKind": "PropertySignature",
           "name": "paymentvalidations",
           "value": "PaymentValidationsEvent",
-          "description": "The event a `paymentvalidations` interceptor receives. Carries the tender attempt's payment method and amount; split payments produce one event per tender, each with its own amount.\n\nTo read the cart being paid for, use `shopify.cart.current`. It's up to date when the interceptor runs."
+          "description": "The event a `paymentvalidations` interceptor receives. Carries the tender attempt's payment method and amount; split payments produce one event per tender, each with its own amount.\n\nThe event doesn't include the cart. To read the cart being paid for, use `shopify.cart.current`. POS finalizes the cart's totals before a payment starts, and the cart doesn't change during the payment, so it's up to date when the interceptor runs. In a split payment, `grandTotal` is the sale total, not the remaining balance."
         }
       ],
       "value": "export interface ShopifyInterceptMap {\n  [POS_INTERCEPT_NAMES.CART_VALIDATIONS]: CartValidationsEvent;\n  [POS_INTERCEPT_NAMES.PAYMENT_VALIDATIONS]: PaymentValidationsEvent;\n}"
@@ -5219,7 +5219,7 @@
     "src/surfaces/point-of-sale/events.ts": {
       "filePath": "src/surfaces/point-of-sale/events.ts",
       "name": "PaymentValidationsEvent",
-      "description": "The event a `paymentvalidations` interceptor receives. Carries the tender attempt's payment method and amount; split payments produce one event per tender, each with its own amount.\n\nTo read the cart being paid for, use `shopify.cart.current`. It's up to date when the interceptor runs.",
+      "description": "The event a `paymentvalidations` interceptor receives. Carries the tender attempt's payment method and amount; split payments produce one event per tender, each with its own amount.\n\nThe event doesn't include the cart. To read the cart being paid for, use `shopify.cart.current`. POS finalizes the cart's totals before a payment starts, and the cart doesn't change during the payment, so it's up to date when the interceptor runs. In a split payment, `grandTotal` is the sale total, not the remaining balance.",
       "isPublicDocs": true,
       "members": [
         {
