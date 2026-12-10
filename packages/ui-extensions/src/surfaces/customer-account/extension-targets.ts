@@ -36,7 +36,8 @@ export interface OrderStatusExtensionTargets {
    */
   'customer-account.order-status.block.render': RenderExtension<
     OrderStatusApi<'customer-account.order-status.block.render'> &
-      StandardApi<'customer-account.order-status.block.render'>,
+      StandardApi<'customer-account.order-status.block.render'> &
+      Partial<CartLineItemApi & FulfillmentApi & ReturnApi>,
     StandardComponents
   >;
   'customer-account.order-status.announcement.render': RenderExtension<
@@ -118,7 +119,8 @@ export interface CustomerAccountExtensionTargets {
     StandardComponents
   >;
   'customer-account.profile.block.render': RenderExtension<
-    StandardApi<'customer-account.profile.block.render'>,
+    StandardApi<'customer-account.profile.block.render'> &
+      Partial<CompanyLocationApi>,
     StandardComponents
   >;
   'customer-account.profile.announcement.render': RenderExtension<
