@@ -516,44 +516,32 @@ export interface BuyerJourney {
 }
 
 /**
- * | handle  | Description  |
- * |---|---|
- * | `cart`  |  The cart page.  |
- * | `checkout`  |  A one-page checkout, including Shop Pay.  |
- * | `information`  |  The contact information step of a three-page checkout.  |
- * | `shipping`  |  The shipping step of a three-page checkout.  |
- * | `payment`  |  The payment step of a three-page checkout.  |
- * | `review`  |  The step after payment where the buyer confirms the purchase. Not all shops are configured to have a review step.  |
- * | `thank-you`  |  The page displayed after the purchase, thanking the buyer.  |
- * | `unknown` |  An unknown step in the buyer journey.  |
- */
-type BuyerJourneyStepHandle =
-  | 'cart'
-  | 'checkout'
-  | 'information'
-  | 'shipping'
-  | 'payment'
-  | 'review'
-  | 'thank-you'
-  | 'unknown';
-
-/**
  * What step of checkout the buyer is currently on.
  */
 interface BuyerJourneyStepReference {
   /**
-   * The handle identifying which step the buyer is on, such as `'information'`,
-   * `'shipping'`, or `'payment'`. See `BuyerJourneyStepHandle` for all values.
+   * The handle of the step the buyer is on.
    */
-  handle: BuyerJourneyStepHandle;
+  handle: string;
 }
 
 /** @publicDocs */
 export interface BuyerJourneyStep {
   /**
    * The handle that uniquely identifies the buyer journey step, such as `'information'`, `'shipping'`, or `'payment'`.
+   *
+   * | handle  | Description  |
+   * |---|---|
+   * | `cart`  |  The cart page.  |
+   * | `checkout`  |  A one-page checkout, including Shop Pay.  |
+   * | `information`  |  The contact information step of a three-page checkout.  |
+   * | `shipping`  |  The shipping step of a three-page checkout.  |
+   * | `payment`  |  The payment step of a three-page checkout.  |
+   * | `review`  |  The step after payment where the buyer confirms the purchase.  |
+   * | `thank-you`  |  The page displayed after the purchase, thanking the buyer.  |
+   * | `unknown` |  An unknown step in the buyer journey.  |
    */
-  handle: BuyerJourneyStepHandle;
+  handle: string;
   /**
    * The localized label of the buyer journey step, suitable for rendering in navigation UI.
    */
@@ -2313,6 +2301,8 @@ export interface CartLinesCartInstructions {
    * Whether cart lines can be updated using `applyCartLinesChange()`. When
    * `false`, the checkout configuration doesn't allow updating lines.
    * Even when `true`, calls can still fail during accelerated checkout.
+   * When `false`, `applyMetafieldChange()` also rejects
+   * `updateCartLineMetafield` and `removeCartLineMetafield` changes.
    */
   canUpdateCartLine: boolean;
 }
