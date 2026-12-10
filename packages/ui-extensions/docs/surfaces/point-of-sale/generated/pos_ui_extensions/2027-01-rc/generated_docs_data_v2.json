@@ -5184,7 +5184,7 @@
           "syntaxKind": "PropertySignature",
           "name": "paymentvalidations",
           "value": "PaymentValidationsEvent",
-          "description": "The event a `paymentvalidations` interceptor receives. Carries the tender attempt's payment method and amount; split payments produce one event per tender, each with its own amount."
+          "description": "The event a `paymentvalidations` interceptor receives. Carries the tender attempt's payment method and amount; split payments produce one event per tender, each with its own amount.\n\nThe event doesn't carry the cart. To check the sale, read `shopify.cart.current` in the interceptor. On a sale, POS finishes calculating the cart's totals before staff can choose a payment method, and the cart doesn't change while the sale is paid, so `shopify.cart.current` is the cart this payment pays for. In a split payment, `grandTotal` is the sale's total, not the balance that remains."
         }
       ],
       "value": "export interface ShopifyInterceptMap {\n  [POS_INTERCEPT_NAMES.CART_VALIDATIONS]: CartValidationsEvent;\n  [POS_INTERCEPT_NAMES.PAYMENT_VALIDATIONS]: PaymentValidationsEvent;\n}"
@@ -5219,7 +5219,7 @@
     "src/surfaces/point-of-sale/events.ts": {
       "filePath": "src/surfaces/point-of-sale/events.ts",
       "name": "PaymentValidationsEvent",
-      "description": "The event a `paymentvalidations` interceptor receives. Carries the tender attempt's payment method and amount; split payments produce one event per tender, each with its own amount.",
+      "description": "The event a `paymentvalidations` interceptor receives. Carries the tender attempt's payment method and amount; split payments produce one event per tender, each with its own amount.\n\nThe event doesn't carry the cart. To check the sale, read `shopify.cart.current` in the interceptor. On a sale, POS finishes calculating the cart's totals before staff can choose a payment method, and the cart doesn't change while the sale is paid, so `shopify.cart.current` is the cart this payment pays for. In a split payment, `grandTotal` is the sale's total, not the balance that remains.",
       "isPublicDocs": true,
       "members": [
         {

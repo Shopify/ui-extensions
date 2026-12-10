@@ -128,6 +128,13 @@ export interface InterceptedPaymentMethod {
  * attempt's payment method and amount; split payments produce one event per
  * tender, each with its own amount.
  *
+ * The event doesn't carry the cart. To check the sale, read
+ * `shopify.cart.current` in the interceptor. On a sale, POS finishes
+ * calculating the cart's totals before staff can choose a payment method, and
+ * the cart doesn't change while the sale is paid, so `shopify.cart.current` is
+ * the cart this payment pays for. In a split payment, `grandTotal` is the
+ * sale's total, not the balance that remains.
+ *
  * @publicDocs
  */
 export interface PaymentValidationsEvent extends PaymentValidationsEventData {
