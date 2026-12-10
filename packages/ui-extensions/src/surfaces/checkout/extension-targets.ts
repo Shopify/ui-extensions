@@ -193,6 +193,12 @@ export interface RenderExtensionTargets {
    * Unlike static extension targets, block extension targets render where the merchant
    * sets them using the [checkout editor](https://shopify.dev/apps/checkout/test-ui-extensions#test-the-extension-in-the-checkout-editor).
    *
+   * Starting in API version `2027-01`, a block in a cart line, shipping option, or pickup location
+   * item slot can read that item through `shopify.target.value`. Shipping and pickup options
+   * also expose `isTargetSelected`. Shipping options expose `renderMode`.
+   * In a shipping option list slot, `shopify.target.value` is the delivery group list and
+   * `deliverySelectionGroups` is available. Pickup list slots expose `isLocationFormVisible`.
+   *
    * The [supported locations](https://shopify.dev/docs/api/checkout-ui-extensions/extension-targets-overview#supported-locations) for block extension targets can be previewed during development
    * by [using a URL parameter](https://shopify.dev/docs/apps/checkout/best-practices/testing-ui-extensions#block-extension-targets).
    */

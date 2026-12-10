@@ -631,6 +631,7 @@
       "BuyerIdentityApi",
       "BuyerJourneyApi",
       "CartInstructionsApi",
+      "CartLineItemApi",
       "CartLinesApi",
       "CheckoutTokenApi",
       "CostApi",
@@ -644,8 +645,13 @@
       "MetafieldsApi",
       "NoteApi",
       "PaymentsApi",
+      "PickupLocationItemApi",
+      "PickupLocationListApi",
+      "PickupPointListApi",
       "SessionTokenApi",
       "SettingsApi",
+      "ShippingOptionItemApi",
+      "ShippingOptionListApi",
       "ShopApi",
       "StorageApi",
       "StorefrontApi"
@@ -3721,6 +3727,7 @@
   },
   "CartLineItemApi": {
     "targets": [
+      "purchase.checkout.block.render",
       "purchase.checkout.cart-line-item.render-after",
       "purchase.thank-you.cart-line-item.render-after"
     ]
@@ -3739,30 +3746,35 @@
   },
   "ShippingOptionListApi": {
     "targets": [
+      "purchase.checkout.block.render",
       "purchase.checkout.shipping-option-list.render-after",
       "purchase.checkout.shipping-option-list.render-before"
     ]
   },
   "PickupLocationListApi": {
     "targets": [
+      "purchase.checkout.block.render",
       "purchase.checkout.pickup-location-list.render-after",
       "purchase.checkout.pickup-location-list.render-before"
     ]
   },
   "ShippingOptionItemApi": {
     "targets": [
+      "purchase.checkout.block.render",
       "purchase.checkout.shipping-option-item.details.render",
       "purchase.checkout.shipping-option-item.render-after"
     ]
   },
   "PickupPointListApi": {
     "targets": [
+      "purchase.checkout.block.render",
       "purchase.checkout.pickup-point-list.render-after",
       "purchase.checkout.pickup-point-list.render-before"
     ]
   },
   "PickupLocationItemApi": {
     "targets": [
+      "purchase.checkout.block.render",
       "purchase.checkout.pickup-location-option-item.render-after"
     ]
   },
