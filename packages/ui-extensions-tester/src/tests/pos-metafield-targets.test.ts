@@ -2,7 +2,7 @@ import type {
   CartApi,
   ExtensionTarget,
   ExtensionTargets,
-  MetafieldApi,
+  ApplyMetafieldChangeApi,
   MetafieldChange,
 } from '@shopify/ui-extensions/point-of-sale';
 
@@ -47,19 +47,20 @@ describe('applyMetafieldChange', () => {
   it('is declared on exactly the targets that declare the Cart API', () => {
     const sameTargets: IsSameUnion<
       TargetsWithApi<CartApi>,
-      TargetsWithApi<MetafieldApi>
+      TargetsWithApi<ApplyMetafieldChangeApi>
     > = true;
 
     expect(sameTargets).toBe(true);
   });
 
   it('is declared on cart targets and not on targets without a cart', () => {
-    const cartTarget: TargetsWithApi<MetafieldApi> = 'pos.home.tile.render';
+    const cartTarget: TargetsWithApi<ApplyMetafieldChangeApi> =
+      'pos.home.tile.render';
     // @ts-expect-error Receipt targets don't have the Cart API.
-    const receiptTarget: TargetsWithApi<MetafieldApi> =
+    const receiptTarget: TargetsWithApi<ApplyMetafieldChangeApi> =
       'pos.receipt-footer.block.render';
     // @ts-expect-error A read-only cart can't change metafields.
-    const readonlyCartTarget: TargetsWithApi<MetafieldApi> =
+    const readonlyCartTarget: TargetsWithApi<ApplyMetafieldChangeApi> =
       'pos.app.ready.data';
 
     expect([cartTarget, receiptTarget, readonlyCartTarget]).toHaveLength(3);

@@ -6,7 +6,7 @@ import type {
   POSListTemplateProp,
   POSListTemplateSegment,
   POSListTemplates,
-} from './components/POSList';
+} from './generated/types';
 
 export type {
   POSListItemTemplate,

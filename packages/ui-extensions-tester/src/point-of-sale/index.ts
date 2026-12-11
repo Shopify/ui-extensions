@@ -1,8 +1,6 @@
 import type {
-  CartCapabilities,
   CartLineItem,
-  Storage,
-  SubscribableStorage,
+  StorageApiContent,
   CartApiContent,
 } from '@shopify/ui-extensions/point-of-sale';
 
@@ -33,53 +31,13 @@ export function createCartLineItem(
 }
 
 /**
- * Creates mock POS `CartCapabilities` for a checkout cart: every method is
- * available. Pass a partial override to customize methods.
- */
-export function createCartCapabilities(
-  overrides?: Partial<CartCapabilities>,
-): CartCapabilities {
-  const available = {isAvailable: true} as const;
-  return {
-    bulkCartUpdate: available,
-    applyCartDiscount: available,
-    addCartCodeDiscount: available,
-    removeCartDiscount: available,
-    removeAllDiscounts: available,
-    clearCart: available,
-    setCustomer: available,
-    removeCustomer: available,
-    addCustomSale: available,
-    addLineItem: available,
-    updateLineItemQuantity: available,
-    removeLineItem: available,
-    addCartProperties: available,
-    removeCartProperties: available,
-    addLineItemProperties: available,
-    bulkAddLineItemProperties: available,
-    removeLineItemProperties: available,
-    setLineItemDiscount: available,
-    bulkSetLineItemDiscounts: available,
-    setAttributedStaff: available,
-    setAttributedStaffToLineItem: available,
-    removeLineItemDiscount: available,
-    addAddress: available,
-    deleteAddress: available,
-    updateDefaultAddress: available,
-    addLineItemSellingPlan: available,
-    removeLineItemSellingPlan: available,
-    ...overrides,
-  };
-}
-
-/**
  * Creates a mock `Storage` instance.
  *
  * Optionally accepts a `Record<string, unknown>` of initial entries.
  */
 export function createStorage<
   T extends Record<string, unknown> = Record<string, unknown>,
->(initialValues?: T): Storage<T> {
+>(initialValues?: T): StorageApiContent {
   const store = new Map<string, unknown>(
     initialValues ? Object.entries(initialValues) : [],
   );
@@ -110,7 +68,7 @@ export function createStorage<
     }
   };
 
-  const currentProxy = new Proxy({} as SubscribableStorage<T>, {
+  const currentProxy = new Proxy({} as StorageApiContent['current'], {
     get(_target, prop) {
       return createSubscribable(prop as string);
     },
@@ -119,7 +77,7 @@ export function createStorage<
     },
   });
 
-  const storage: Storage<T> = {
+  const storage: StorageApiContent = {
     current: currentProxy,
     set: async (key, value) => {
       store.set(key as string, value);
@@ -161,8 +119,6 @@ const posMutationDefaults: {
     lineItems: [],
     metafields: [],
     properties: {},
-    capabilities: createCartCapabilities(),
-    cartType: 'Checkout',
   }),
 };
 

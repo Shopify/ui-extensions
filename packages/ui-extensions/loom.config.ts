@@ -5,7 +5,10 @@ import {resolve} from 'path';
 import {rollupPlugins} from '@shopify/loom-plugin-build-library';
 import replace from '@rollup/plugin-replace';
 import {defaultProjectPlugin} from '../../config/loom';
-import {buildTargetsDefinitions} from './buildTargetDts';
+import {
+  buildTargetsDefinitions,
+  copyGeneratedDeclarations,
+} from './buildTargetDts';
 
 // Package configuration
 const packageJSON = JSON.parse(
@@ -66,7 +69,7 @@ export default createPackage((pkg) => {
             completedSurfaces.add('customer-account');
           }
           if (!completedSurfaces.has('point-of-sale')) {
-            buildTargetsDefinitions(
+            copyGeneratedDeclarations(
               resolve(process.cwd(), 'packages/ui-extensions'),
               'point-of-sale',
             );

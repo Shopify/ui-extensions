@@ -16,6 +16,8 @@ module.exports = {
     'packages/*/*.node',
     'packages/*/*.esnext',
     'packages/ui-extensions/src/surfaces/checkout/**/*.d.ts',
+    // Generated from the POS extension contracts in shop/world.
+    'packages/ui-extensions/src/surfaces/point-of-sale/generated/',
     'packages/ui-extensions/src/surfaces/checkout/preact/tests/',
     'packages/ui-extensions/src/surfaces/point-of-sale/**/*.d.ts',
   ],

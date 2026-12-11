@@ -1,0 +1,173 @@
+{
+  "exports": {
+    "./pos.app.ready.data": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.app.ready.data.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.app.ready.data.d.ts"
+    },
+    "./pos.cart.line-item-details.action.menu-item.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.cart.line-item-details.action.menu-item.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.cart.line-item-details.action.menu-item.render.d.ts"
+    },
+    "./pos.cart.line-item-details.action.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.cart.line-item-details.action.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.cart.line-item-details.action.render.d.ts"
+    },
+    "./pos.cart.validations.resolution.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.cart.validations.resolution.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.cart.validations.resolution.render.d.ts"
+    },
+    "./pos.customer-details.action.menu-item.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.customer-details.action.menu-item.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.customer-details.action.menu-item.render.d.ts"
+    },
+    "./pos.customer-details.action.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.customer-details.action.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.customer-details.action.render.d.ts"
+    },
+    "./pos.customer-details.block.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.customer-details.block.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.customer-details.block.render.d.ts"
+    },
+    "./pos.draft-order-details.action.menu-item.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.draft-order-details.action.menu-item.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.draft-order-details.action.menu-item.render.d.ts"
+    },
+    "./pos.draft-order-details.action.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.draft-order-details.action.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.draft-order-details.action.render.d.ts"
+    },
+    "./pos.draft-order-details.block.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.draft-order-details.block.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.draft-order-details.block.render.d.ts"
+    },
+    "./pos.exchange.post.action.menu-item.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.exchange.post.action.menu-item.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.exchange.post.action.menu-item.render.d.ts"
+    },
+    "./pos.exchange.post.action.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.exchange.post.action.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.exchange.post.action.render.d.ts"
+    },
+    "./pos.exchange.post.block.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.exchange.post.block.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.exchange.post.block.render.d.ts"
+    },
+    "./pos.home.modal.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.home.modal.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.home.modal.render.d.ts"
+    },
+    "./pos.home.tile.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.home.tile.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.home.tile.render.d.ts"
+    },
+    "./pos.order-details.action.menu-item.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.order-details.action.menu-item.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.order-details.action.menu-item.render.d.ts"
+    },
+    "./pos.order-details.action.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.order-details.action.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.order-details.action.render.d.ts"
+    },
+    "./pos.order-details.block.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.order-details.block.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.order-details.block.render.d.ts"
+    },
+    "./pos.payment.validations.resolution.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.payment.validations.resolution.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.payment.validations.resolution.render.d.ts"
+    },
+    "./pos.product-details.action.menu-item.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.product-details.action.menu-item.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.product-details.action.menu-item.render.d.ts"
+    },
+    "./pos.product-details.action.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.product-details.action.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.product-details.action.render.d.ts"
+    },
+    "./pos.product-details.block.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.product-details.block.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.product-details.block.render.d.ts"
+    },
+    "./pos.purchase.post.action.menu-item.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.purchase.post.action.menu-item.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.purchase.post.action.menu-item.render.d.ts"
+    },
+    "./pos.purchase.post.action.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.purchase.post.action.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.purchase.post.action.render.d.ts"
+    },
+    "./pos.purchase.post.block.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.purchase.post.block.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.purchase.post.block.render.d.ts"
+    },
+    "./pos.receipt-footer.block.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.receipt-footer.block.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.receipt-footer.block.render.d.ts"
+    },
+    "./pos.receipt-header.block.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.receipt-header.block.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.receipt-header.block.render.d.ts"
+    },
+    "./pos.register-details.action.menu-item.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.register-details.action.menu-item.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.register-details.action.menu-item.render.d.ts"
+    },
+    "./pos.register-details.action.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.register-details.action.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.register-details.action.render.d.ts"
+    },
+    "./pos.register-details.block.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.register-details.block.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.register-details.block.render.d.ts"
+    },
+    "./pos.return.post.action.menu-item.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.return.post.action.menu-item.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.return.post.action.menu-item.render.d.ts"
+    },
+    "./pos.return.post.action.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.return.post.action.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.return.post.action.render.d.ts"
+    },
+    "./pos.return.post.block.render": {
+      "types": "./build/ts/surfaces/point-of-sale/targets/pos.return.post.block.render.d.ts",
+      "default": "./build/ts/surfaces/point-of-sale/targets/pos.return.post.block.render.d.ts"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "pos.app.ready.data": ["./build/ts/surfaces/point-of-sale/targets/pos.app.ready.data.d.ts"],
+      "pos.cart.line-item-details.action.menu-item.render": ["./build/ts/surfaces/point-of-sale/targets/pos.cart.line-item-details.action.menu-item.render.d.ts"],
+      "pos.cart.line-item-details.action.render": ["./build/ts/surfaces/point-of-sale/targets/pos.cart.line-item-details.action.render.d.ts"],
+      "pos.cart.validations.resolution.render": ["./build/ts/surfaces/point-of-sale/targets/pos.cart.validations.resolution.render.d.ts"],
+      "pos.customer-details.action.menu-item.render": ["./build/ts/surfaces/point-of-sale/targets/pos.customer-details.action.menu-item.render.d.ts"],
+      "pos.customer-details.action.render": ["./build/ts/surfaces/point-of-sale/targets/pos.customer-details.action.render.d.ts"],
+      "pos.customer-details.block.render": ["./build/ts/surfaces/point-of-sale/targets/pos.customer-details.block.render.d.ts"],
+      "pos.draft-order-details.action.menu-item.render": ["./build/ts/surfaces/point-of-sale/targets/pos.draft-order-details.action.menu-item.render.d.ts"],
+      "pos.draft-order-details.action.render": ["./build/ts/surfaces/point-of-sale/targets/pos.draft-order-details.action.render.d.ts"],
+      "pos.draft-order-details.block.render": ["./build/ts/surfaces/point-of-sale/targets/pos.draft-order-details.block.render.d.ts"],
+      "pos.exchange.post.action.menu-item.render": ["./build/ts/surfaces/point-of-sale/targets/pos.exchange.post.action.menu-item.render.d.ts"],
+      "pos.exchange.post.action.render": ["./build/ts/surfaces/point-of-sale/targets/pos.exchange.post.action.render.d.ts"],
+      "pos.exchange.post.block.render": ["./build/ts/surfaces/point-of-sale/targets/pos.exchange.post.block.render.d.ts"],
+      "pos.home.modal.render": ["./build/ts/surfaces/point-of-sale/targets/pos.home.modal.render.d.ts"],
+      "pos.home.tile.render": ["./build/ts/surfaces/point-of-sale/targets/pos.home.tile.render.d.ts"],
+      "pos.order-details.action.menu-item.render": ["./build/ts/surfaces/point-of-sale/targets/pos.order-details.action.menu-item.render.d.ts"],
+      "pos.order-details.action.render": ["./build/ts/surfaces/point-of-sale/targets/pos.order-details.action.render.d.ts"],
+      "pos.order-details.block.render": ["./build/ts/surfaces/point-of-sale/targets/pos.order-details.block.render.d.ts"],
+      "pos.payment.validations.resolution.render": ["./build/ts/surfaces/point-of-sale/targets/pos.payment.validations.resolution.render.d.ts"],
+      "pos.product-details.action.menu-item.render": ["./build/ts/surfaces/point-of-sale/targets/pos.product-details.action.menu-item.render.d.ts"],
+      "pos.product-details.action.render": ["./build/ts/surfaces/point-of-sale/targets/pos.product-details.action.render.d.ts"],
+      "pos.product-details.block.render": ["./build/ts/surfaces/point-of-sale/targets/pos.product-details.block.render.d.ts"],
+      "pos.purchase.post.action.menu-item.render": ["./build/ts/surfaces/point-of-sale/targets/pos.purchase.post.action.menu-item.render.d.ts"],
+      "pos.purchase.post.action.render": ["./build/ts/surfaces/point-of-sale/targets/pos.purchase.post.action.render.d.ts"],
+      "pos.purchase.post.block.render": ["./build/ts/surfaces/point-of-sale/targets/pos.purchase.post.block.render.d.ts"],
+      "pos.receipt-footer.block.render": ["./build/ts/surfaces/point-of-sale/targets/pos.receipt-footer.block.render.d.ts"],
+      "pos.receipt-header.block.render": ["./build/ts/surfaces/point-of-sale/targets/pos.receipt-header.block.render.d.ts"],
+      "pos.register-details.action.menu-item.render": ["./build/ts/surfaces/point-of-sale/targets/pos.register-details.action.menu-item.render.d.ts"],
+      "pos.register-details.action.render": ["./build/ts/surfaces/point-of-sale/targets/pos.register-details.action.render.d.ts"],
+      "pos.register-details.block.render": ["./build/ts/surfaces/point-of-sale/targets/pos.register-details.block.render.d.ts"],
+      "pos.return.post.action.menu-item.render": ["./build/ts/surfaces/point-of-sale/targets/pos.return.post.action.menu-item.render.d.ts"],
+      "pos.return.post.action.render": ["./build/ts/surfaces/point-of-sale/targets/pos.return.post.action.render.d.ts"],
+      "pos.return.post.block.render": ["./build/ts/surfaces/point-of-sale/targets/pos.return.post.block.render.d.ts"]
+    }
+  }
+}

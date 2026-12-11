@@ -7,9 +7,6 @@ import type {
   DataTargetApi,
   ActionApi,
   CartApi,
-  MetafieldApi,
-  MetafieldChange,
-  MetafieldChangeResult,
   OrderApi,
   ProductApi,
   CustomerApi,
@@ -17,30 +14,31 @@ import type {
   CartLineItemApi,
   CashDrawerApi,
   ScannerApi,
-  ReadonlyCartApi,
   ResolutionApi,
   ScannerSource,
   StorageApi,
-  ConnectivityApiContent,
   ConnectivityState,
   Cart,
   Session,
   StaffMember,
-  TransactionCompleteWithReprintData,
-  Money,
+  ApplyMetafieldChangeApi,
+  MetafieldChange,
+  MetafieldChangeResult,
+  ReceiptTransaction,
+  SetSignalsApi,
+  TransactionApi,
+  ExtensionApi,
+  I18nApi,
   CartValidationsEventData,
   PaymentValidationsEventData,
+  CartApiContent,
+  Money,
   ExtensionCapability,
 } from '@shopify/ui-extensions/point-of-sale';
 
 import {createReadonlySignalLike} from '../mocks/signals';
 import {createMockI18n} from '../mocks/i18n';
-import {
-  createCartCapabilities,
-  createCartLineItem,
-  createStorage,
-  createResult,
-} from './index';
+import {createCartLineItem, createStorage, createResult} from './index';
 
 /**
  * Extracts the API type for a given POS extension target directly from the
@@ -56,7 +54,15 @@ type ApiForPosExtension<T extends ExtensionTarget> =
     ? D
     : never;
 
-type Transaction = TransactionCompleteWithReprintData['transaction'];
+/**
+ * The target that a target's API names: `extensionPoint` and
+ * `extension.target` are the target's literal, which each target's `Api`
+ * narrows them to.
+ */
+interface Targeted<T extends ExtensionTarget> {
+  extensionPoint: T;
+  extension: {target: T};
+}
 
 function createConnectivityState(): ConnectivityState {
   return {internetConnected: 'Connected'};
@@ -89,15 +95,13 @@ function createPosCart(): Cart {
     lineItems: [],
     metafields: [],
     properties: {},
-    capabilities: createCartCapabilities(),
-    cartType: 'Checkout',
   };
 }
 
-function createTransaction(): Transaction {
+function createTransaction(): ReceiptTransaction {
   const money: Money = {amount: 0, currency: 'USD'};
   return {
-    transactionType: 'Sale' as const,
+    transactionType: 'Sale',
     orderId: 1,
     taxTotal: money,
     subtotal: money,
@@ -106,25 +110,9 @@ function createTransaction(): Transaction {
     balanceDue: money,
     executedAt: new Date().toISOString(),
     lineItems: [],
-  } as Transaction;
-}
-
-function createConnectivityApiContent(): ConnectivityApiContent {
-  return {
-    current: createReadonlySignalLike(createConnectivityState()),
-  };
-}
-
-function createMockBaseEventData() {
-  return {
-    connectivity: createConnectivityApiContent(),
-    device: {name: 'Mock POS Device', deviceId: 1, isTablet: false},
-    locale: 'en-US',
-    session: {
-      ...createSessionCurrentSession(),
-      staffMemberId: 1,
-    },
-    storage: createStorage(),
+    discounts: [],
+    shippingLines: [],
+    taxLines: [],
   };
 }
 
@@ -134,7 +122,7 @@ function createExtensionCapabilities() {
 
 function createMockStandardApi<T extends RenderExtensionTarget>(
   target: T,
-): StandardApi<T> {
+): Targeted<T> & StandardApi {
   return {
     extensionPoint: target,
     extension: {
@@ -142,8 +130,8 @@ function createMockStandardApi<T extends RenderExtensionTarget>(
       target,
       capabilities: createExtensionCapabilities(),
     },
+    setSignals: () => {},
     i18n: createMockI18n(),
-    appEvents: {emit: async () => ({success: true})},
     locale: {current: createReadonlySignalLike('en-US')},
     toast: {show: () => {}},
     session: {
@@ -200,7 +188,7 @@ function createMockStandardApi<T extends RenderExtensionTarget>(
 
 function createMockActionTargetApi<T extends RenderExtensionTarget>(
   target: T,
-): ActionTargetApi<T> {
+): Targeted<T> & ActionTargetApi {
   return {
     ...createMockStandardApi(target),
     extensionPoint: target,
@@ -278,7 +266,7 @@ async function applyMockMetafieldChange(
   return Array.isArray(input) ? input.map(() => ({...success})) : success;
 }
 
-function createMockMetafieldApi(): MetafieldApi {
+function createMockMetafieldApi(): ApplyMetafieldChangeApi {
   return {applyMetafieldChange: applyMockMetafieldChange};
 }
 
@@ -310,12 +298,17 @@ function createMockCashDrawerApi(): CashDrawerApi {
 // Group factory functions — each composes the correct API for a target group
 // ---------------------------------------------------------------------------
 
-// Group A: StandardApi + ActionApi + CartApi + MetafieldApi + CashDrawerApi
+// Group A: StandardApi + ActionApi + CartApi + ApplyMetafieldChangeApi + CashDrawerApi
 function createStandardActionCartCashDrawerMock<
   T extends RenderExtensionTarget,
 >(
   target: T,
-): StandardApi<T> & ActionApi & CartApi & MetafieldApi & CashDrawerApi {
+): Targeted<T> &
+  StandardApi &
+  ActionApi &
+  CartApi &
+  ApplyMetafieldChangeApi &
+  CashDrawerApi {
   return {
     ...createMockStandardApi(target),
     ...createMockActionApi(),
@@ -325,10 +318,14 @@ function createStandardActionCartCashDrawerMock<
   };
 }
 
-// Group B: ActionTargetApi + CartApi + MetafieldApi + CashDrawerApi
+// Group B: ActionTargetApi + CartApi + ApplyMetafieldChangeApi + CashDrawerApi
 function createActionTargetCartCashDrawerMock<T extends RenderExtensionTarget>(
   target: T,
-): ActionTargetApi<T> & CartApi & MetafieldApi & CashDrawerApi {
+): Targeted<T> &
+  ActionTargetApi &
+  CartApi &
+  ApplyMetafieldChangeApi &
+  CashDrawerApi {
   return {
     ...createMockActionTargetApi(target),
     ...createMockCartApi(),
@@ -340,7 +337,7 @@ function createActionTargetCartCashDrawerMock<T extends RenderExtensionTarget>(
 // Group C: StandardApi + ActionApi + OrderApi
 function createStandardActionOrderMock<T extends RenderExtensionTarget>(
   target: T,
-): StandardApi<T> & ActionApi & OrderApi {
+): Targeted<T> & StandardApi & ActionApi & OrderApi {
   return {
     ...createMockStandardApi(target),
     ...createMockActionApi(),
@@ -351,17 +348,22 @@ function createStandardActionOrderMock<T extends RenderExtensionTarget>(
 // Group D: ActionTargetApi + OrderApi
 function createActionTargetOrderMock<T extends RenderExtensionTarget>(
   target: T,
-): ActionTargetApi<T> & OrderApi {
+): Targeted<T> & ActionTargetApi & OrderApi {
   return {
     ...createMockActionTargetApi(target),
     ...createMockOrderApi(),
   };
 }
 
-// Group E: StandardApi + ActionApi + CartApi + MetafieldApi + ProductApi
+// Group E: StandardApi + ActionApi + CartApi + ApplyMetafieldChangeApi + ProductApi
 function createStandardActionCartProductMock<T extends RenderExtensionTarget>(
   target: T,
-): StandardApi<T> & ActionApi & CartApi & MetafieldApi & ProductApi {
+): Targeted<T> &
+  StandardApi &
+  ActionApi &
+  CartApi &
+  ApplyMetafieldChangeApi &
+  ProductApi {
   return {
     ...createMockStandardApi(target),
     ...createMockActionApi(),
@@ -371,10 +373,14 @@ function createStandardActionCartProductMock<T extends RenderExtensionTarget>(
   };
 }
 
-// Group F: ActionTargetApi + CartApi + MetafieldApi + ProductApi
+// Group F: ActionTargetApi + CartApi + ApplyMetafieldChangeApi + ProductApi
 function createActionTargetCartProductMock<T extends RenderExtensionTarget>(
   target: T,
-): ActionTargetApi<T> & CartApi & MetafieldApi & ProductApi {
+): Targeted<T> &
+  ActionTargetApi &
+  CartApi &
+  ApplyMetafieldChangeApi &
+  ProductApi {
   return {
     ...createMockActionTargetApi(target),
     ...createMockCartApi(),
@@ -383,10 +389,15 @@ function createActionTargetCartProductMock<T extends RenderExtensionTarget>(
   };
 }
 
-// Group G: StandardApi + ActionApi + CartApi + MetafieldApi + OrderApi
+// Group G: StandardApi + ActionApi + CartApi + ApplyMetafieldChangeApi + OrderApi
 function createStandardActionCartOrderMock<T extends RenderExtensionTarget>(
   target: T,
-): StandardApi<T> & ActionApi & CartApi & MetafieldApi & OrderApi {
+): Targeted<T> &
+  StandardApi &
+  ActionApi &
+  CartApi &
+  ApplyMetafieldChangeApi &
+  OrderApi {
   return {
     ...createMockStandardApi(target),
     ...createMockActionApi(),
@@ -396,10 +407,14 @@ function createStandardActionCartOrderMock<T extends RenderExtensionTarget>(
   };
 }
 
-// Group H: ActionTargetApi + CartApi + MetafieldApi + OrderApi
+// Group H: ActionTargetApi + CartApi + ApplyMetafieldChangeApi + OrderApi
 function createActionTargetCartOrderMock<T extends RenderExtensionTarget>(
   target: T,
-): ActionTargetApi<T> & CartApi & MetafieldApi & OrderApi {
+): Targeted<T> &
+  ActionTargetApi &
+  CartApi &
+  ApplyMetafieldChangeApi &
+  OrderApi {
   return {
     ...createMockActionTargetApi(target),
     ...createMockCartApi(),
@@ -408,12 +423,17 @@ function createActionTargetCartOrderMock<T extends RenderExtensionTarget>(
   };
 }
 
-// Group I: StandardApi + ActionApi + CartApi + MetafieldApi + DraftOrderApi
+// Group I: StandardApi + ActionApi + CartApi + ApplyMetafieldChangeApi + DraftOrderApi
 function createStandardActionCartDraftOrderMock<
   T extends RenderExtensionTarget,
 >(
   target: T,
-): StandardApi<T> & ActionApi & CartApi & MetafieldApi & DraftOrderApi {
+): Targeted<T> &
+  StandardApi &
+  ActionApi &
+  CartApi &
+  ApplyMetafieldChangeApi &
+  DraftOrderApi {
   return {
     ...createMockStandardApi(target),
     ...createMockActionApi(),
@@ -423,10 +443,14 @@ function createStandardActionCartDraftOrderMock<
   };
 }
 
-// Group J: ActionTargetApi + DraftOrderApi + CartApi + MetafieldApi
+// Group J: ActionTargetApi + DraftOrderApi + CartApi + ApplyMetafieldChangeApi
 function createActionTargetDraftOrderCartMock<T extends RenderExtensionTarget>(
   target: T,
-): ActionTargetApi<T> & DraftOrderApi & CartApi & MetafieldApi {
+): Targeted<T> &
+  ActionTargetApi &
+  DraftOrderApi &
+  CartApi &
+  ApplyMetafieldChangeApi {
   return {
     ...createMockActionTargetApi(target),
     ...createMockDraftOrderApi(),
@@ -435,10 +459,15 @@ function createActionTargetDraftOrderCartMock<T extends RenderExtensionTarget>(
   };
 }
 
-// Group K: StandardApi + ActionApi + CartApi + MetafieldApi + CustomerApi
+// Group K: StandardApi + ActionApi + CartApi + ApplyMetafieldChangeApi + CustomerApi
 function createStandardActionCartCustomerMock<T extends RenderExtensionTarget>(
   target: T,
-): StandardApi<T> & ActionApi & CartApi & MetafieldApi & CustomerApi {
+): Targeted<T> &
+  StandardApi &
+  ActionApi &
+  CartApi &
+  ApplyMetafieldChangeApi &
+  CustomerApi {
   return {
     ...createMockStandardApi(target),
     ...createMockActionApi(),
@@ -448,10 +477,14 @@ function createStandardActionCartCustomerMock<T extends RenderExtensionTarget>(
   };
 }
 
-// Group L: ActionTargetApi + CartApi + MetafieldApi + CustomerApi
+// Group L: ActionTargetApi + CartApi + ApplyMetafieldChangeApi + CustomerApi
 function createActionTargetCartCustomerMock<T extends RenderExtensionTarget>(
   target: T,
-): ActionTargetApi<T> & CartApi & MetafieldApi & CustomerApi {
+): Targeted<T> &
+  ActionTargetApi &
+  CartApi &
+  ApplyMetafieldChangeApi &
+  CustomerApi {
   return {
     ...createMockActionTargetApi(target),
     ...createMockCartApi(),
@@ -460,10 +493,15 @@ function createActionTargetCartCustomerMock<T extends RenderExtensionTarget>(
   };
 }
 
-// Group M: StandardApi + ActionApi + CartApi + MetafieldApi + CartLineItemApi
+// Group M: StandardApi + ActionApi + CartApi + ApplyMetafieldChangeApi + CartLineItemApi
 function createStandardActionCartLineItemMock<T extends RenderExtensionTarget>(
   target: T,
-): StandardApi<T> & ActionApi & CartApi & MetafieldApi & CartLineItemApi {
+): Targeted<T> &
+  StandardApi &
+  ActionApi &
+  CartApi &
+  ApplyMetafieldChangeApi &
+  CartLineItemApi {
   return {
     ...createMockStandardApi(target),
     ...createMockActionApi(),
@@ -473,10 +511,14 @@ function createStandardActionCartLineItemMock<T extends RenderExtensionTarget>(
   };
 }
 
-// Group N: ActionTargetApi + CartApi + MetafieldApi + CartLineItemApi
+// Group N: ActionTargetApi + CartApi + ApplyMetafieldChangeApi + CartLineItemApi
 function createActionTargetCartLineItemMock<T extends RenderExtensionTarget>(
   target: T,
-): ActionTargetApi<T> & CartApi & MetafieldApi & CartLineItemApi {
+): Targeted<T> &
+  ActionTargetApi &
+  CartApi &
+  ApplyMetafieldChangeApi &
+  CartLineItemApi {
   return {
     ...createMockActionTargetApi(target),
     ...createMockCartApi(),
@@ -488,9 +530,20 @@ function createActionTargetCartLineItemMock<T extends RenderExtensionTarget>(
 // Group O: Receipt targets
 function createReceiptMock<T extends RenderExtensionTarget>(
   _target: T,
-): {[key: string]: unknown} & StorageApi & TransactionCompleteWithReprintData {
+): {extension: {target: T}} & SetSignalsApi &
+  TransactionApi &
+  ExtensionApi &
+  I18nApi &
+  StorageApi {
   return {
-    ...createMockBaseEventData(),
+    extension: {
+      apiVersion: '2026-04',
+      target: _target,
+      capabilities: createExtensionCapabilities(),
+    },
+    setSignals: () => {},
+    i18n: createMockI18n(),
+    storage: createStorage(),
     transaction: createTransaction(),
   };
 }
@@ -498,7 +551,7 @@ function createReceiptMock<T extends RenderExtensionTarget>(
 // Group P: StandardApi + ActionApi + CashDrawerApi
 function createStandardActionCashDrawerMock<T extends RenderExtensionTarget>(
   target: T,
-): StandardApi<T> & ActionApi & CashDrawerApi {
+): Targeted<T> & StandardApi & ActionApi & CashDrawerApi {
   return {
     ...createMockStandardApi(target),
     ...createMockActionApi(),
@@ -509,21 +562,28 @@ function createStandardActionCashDrawerMock<T extends RenderExtensionTarget>(
 // Group Q: ActionTargetApi + CashDrawerApi
 function createActionTargetCashDrawerMock<T extends RenderExtensionTarget>(
   target: T,
-): ActionTargetApi<T> & CashDrawerApi {
+): Targeted<T> & ActionTargetApi & CashDrawerApi {
   return {
     ...createMockActionTargetApi(target),
     ...createMockCashDrawerApi(),
   };
 }
 
-// Group R: StandardApi + ScannerApi + CartApi + MetafieldApi + ResolutionApi
+// Group R: StandardApi + ScannerApi + CartApi + ApplyMetafieldChangeApi + ResolutionApi
 function createCartValidationsResolutionMock<T extends RenderExtensionTarget>(
   target: T,
-): StandardApi<T> &
+): Targeted<T> &
+  StandardApi &
   ScannerApi &
   CartApi &
-  MetafieldApi &
-  ResolutionApi<CartValidationsEventData> {
+  ApplyMetafieldChangeApi &
+  ResolutionApi & {
+    resolution: {
+      event: ReturnType<
+        typeof createReadonlySignalLike<CartValidationsEventData>
+      >;
+    };
+  } {
   return {
     ...createMockStandardApi(target),
     ...createMockScannerApi(),
@@ -541,10 +601,15 @@ function createPaymentValidationsResolutionMock<
   T extends RenderExtensionTarget,
 >(
   target: T,
-): StandardApi<T> &
-  ScannerApi &
-  ReadonlyCartApi &
-  ResolutionApi<PaymentValidationsEventData> {
+): Targeted<T> &
+  StandardApi &
+  ScannerApi & {cart: Pick<CartApiContent, 'current'>} & ResolutionApi & {
+    resolution: {
+      event: ReturnType<
+        typeof createReadonlySignalLike<PaymentValidationsEventData>
+      >;
+    };
+  } {
   return {
     ...createMockStandardApi(target),
     ...createMockScannerApi(),
@@ -562,7 +627,7 @@ function createPaymentValidationsResolutionMock<
 // Data target factories
 function createDataTargetMock<T extends ExtensionTarget>(
   target: T,
-): DataTargetApi<T> {
+): Targeted<T> & DataTargetApi {
   return {
     extensionPoint: target,
     extension: {
@@ -570,8 +635,11 @@ function createDataTargetMock<T extends ExtensionTarget>(
       target,
       capabilities: createExtensionCapabilities(),
     },
+    setSignals: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    intercept: () => () => {},
     i18n: createMockI18n(),
-    appEvents: {emit: async () => ({success: true})},
     session: {
       currentSession: createSessionCurrentSession(),
       staffMember: createReadonlySignalLike(createStaffMember()),
@@ -620,10 +688,10 @@ type PosMockFactory = {
 };
 
 const posMockFactories: PosMockFactory = {
-  // Group A: StandardApi + ActionApi + CartApi + MetafieldApi + CashDrawerApi
+  // Group A: StandardApi + ActionApi + CartApi + ApplyMetafieldChangeApi + CashDrawerApi
   'pos.home.tile.render': createStandardActionCartCashDrawerMock,
 
-  // Group B: ActionTargetApi + CartApi + MetafieldApi + CashDrawerApi
+  // Group B: ActionTargetApi + CartApi + ApplyMetafieldChangeApi + CashDrawerApi
   'pos.home.modal.render': createActionTargetCartCashDrawerMock,
 
   // Group C: StandardApi + ActionApi + OrderApi
@@ -639,44 +707,44 @@ const posMockFactories: PosMockFactory = {
   'pos.exchange.post.action.render': createActionTargetOrderMock,
   'pos.purchase.post.action.render': createActionTargetOrderMock,
 
-  // Group E: StandardApi + ActionApi + CartApi + MetafieldApi + ProductApi
+  // Group E: StandardApi + ActionApi + CartApi + ApplyMetafieldChangeApi + ProductApi
   'pos.product-details.action.menu-item.render':
     createStandardActionCartProductMock,
   'pos.product-details.block.render': createStandardActionCartProductMock,
 
-  // Group F: ActionTargetApi + CartApi + MetafieldApi + ProductApi
+  // Group F: ActionTargetApi + CartApi + ApplyMetafieldChangeApi + ProductApi
   'pos.product-details.action.render': createActionTargetCartProductMock,
 
-  // Group G: StandardApi + ActionApi + CartApi + MetafieldApi + OrderApi
+  // Group G: StandardApi + ActionApi + CartApi + ApplyMetafieldChangeApi + OrderApi
   'pos.order-details.action.menu-item.render':
     createStandardActionCartOrderMock,
   'pos.order-details.block.render': createStandardActionCartOrderMock,
 
-  // Group H: ActionTargetApi + CartApi + MetafieldApi + OrderApi
+  // Group H: ActionTargetApi + CartApi + ApplyMetafieldChangeApi + OrderApi
   'pos.order-details.action.render': createActionTargetCartOrderMock,
 
-  // Group I: StandardApi + ActionApi + CartApi + MetafieldApi + DraftOrderApi
+  // Group I: StandardApi + ActionApi + CartApi + ApplyMetafieldChangeApi + DraftOrderApi
   'pos.draft-order-details.action.menu-item.render':
     createStandardActionCartDraftOrderMock,
   'pos.draft-order-details.block.render':
     createStandardActionCartDraftOrderMock,
 
-  // Group J: ActionTargetApi + DraftOrderApi + CartApi + MetafieldApi
+  // Group J: ActionTargetApi + DraftOrderApi + CartApi + ApplyMetafieldChangeApi
   'pos.draft-order-details.action.render': createActionTargetDraftOrderCartMock,
 
-  // Group K: StandardApi + ActionApi + CartApi + MetafieldApi + CustomerApi
+  // Group K: StandardApi + ActionApi + CartApi + ApplyMetafieldChangeApi + CustomerApi
   'pos.customer-details.action.menu-item.render':
     createStandardActionCartCustomerMock,
   'pos.customer-details.block.render': createStandardActionCartCustomerMock,
 
-  // Group L: ActionTargetApi + CartApi + MetafieldApi + CustomerApi
+  // Group L: ActionTargetApi + CartApi + ApplyMetafieldChangeApi + CustomerApi
   'pos.customer-details.action.render': createActionTargetCartCustomerMock,
 
-  // Group M: StandardApi + ActionApi + CartApi + MetafieldApi + CartLineItemApi
+  // Group M: StandardApi + ActionApi + CartApi + ApplyMetafieldChangeApi + CartLineItemApi
   'pos.cart.line-item-details.action.menu-item.render':
     createStandardActionCartLineItemMock,
 
-  // Group N: ActionTargetApi + CartApi + MetafieldApi + CartLineItemApi
+  // Group N: ActionTargetApi + CartApi + ApplyMetafieldChangeApi + CartLineItemApi
   'pos.cart.line-item-details.action.render':
     createActionTargetCartLineItemMock,
 
@@ -692,7 +760,7 @@ const posMockFactories: PosMockFactory = {
   // Group Q: ActionTargetApi + CashDrawerApi
   'pos.register-details.action.render': createActionTargetCashDrawerMock,
 
-  // Group R: StandardApi + ScannerApi + CartApi + MetafieldApi + ResolutionApi
+  // Group R: StandardApi + ScannerApi + CartApi + ApplyMetafieldChangeApi + ResolutionApi
   'pos.cart.validations.resolution.render': createCartValidationsResolutionMock,
 
   // Group S: StandardApi + ScannerApi + ReadonlyCartApi + ResolutionApi
