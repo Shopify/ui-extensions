@@ -1,5 +1,17 @@
 # @shopify/ui-extensions
 
+## 2027.1.0-rc.9
+
+### Minor Changes
+
+- [#4836](https://github.com/Shopify/ui-extensions/pull/4836) [`2b802c4`](https://github.com/Shopify/ui-extensions/commit/2b802c4d6000c60c415723f8e7c17010226cfdd3) Thanks [@js-goupil](https://github.com/js-goupil)! - Checkout UI extensions: `applyMetafieldChange()` can set and remove a metafield on one cart line, with the new change types `MetafieldUpdateCartLineChange` (`type: 'updateCartLineMetafield'`) and `MetafieldRemoveCartLineChange` (`type: 'removeCartLineMetafield'`). Each change names the line by the `id` from the cart lines API. Changing a line metafield also requires the cart instruction `lines.canUpdateCartLine`.
+
+- [#4839](https://github.com/Shopify/ui-extensions/pull/4839) [`2b01aac`](https://github.com/Shopify/ui-extensions/commit/2b01aac3808f99e755b46aa17bccdb6339efec79) Thanks [@SyndicateGit](https://github.com/SyndicateGit)! - Add `shopify.localization.marketsMetafields` to checkout UI extensions and to the order status `localization` of customer account UI extensions. It's a signal of the resolved market metafields that the extension requests with `owner_type = "MARKET"` in its `shopify.extension.toml`.
+
+### Patch Changes
+
+- [#4842](https://github.com/Shopify/ui-extensions/pull/4842) [`bb1d3b2`](https://github.com/Shopify/ui-extensions/commit/bb1d3b26ac7522c1cb530607fb5cb0f1a4e065af) Thanks [@vctrchu](https://github.com/vctrchu)! - Document that a POS `paymentvalidations` interceptor reads the cart being paid for from `shopify.cart.current`.
+
 ## 2027.1.0-rc.8
 
 ### Minor Changes
