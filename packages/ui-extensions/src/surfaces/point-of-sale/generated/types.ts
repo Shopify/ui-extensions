@@ -3963,9 +3963,8 @@ export type StorageEntry = [string, unknown];
 /**
  * An error raised when a POS extension storage operation exceeds a supported record, size, or key limit.
  */
-export interface StorageError {
+export interface StorageError extends Error {
   readonly name: 'StorageError';
-  message: string;
   /**
    * The reason the storage operation failed.
    */

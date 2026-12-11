@@ -12725,7 +12725,7 @@
           "description": ""
         }
       ],
-      "value": "export interface StorageError {\n  readonly name: 'StorageError';\n  message: string;\n  /**\n   * The reason the storage operation failed.\n   */\n  code: StorageErrorCode;\n}"
+      "value": "export interface StorageError extends Error {\n  readonly name: 'StorageError';\n  /**\n   * The reason the storage operation failed.\n   */\n  code: StorageErrorCode;\n}"
     }
   },
   "StorageErrorCode": {
