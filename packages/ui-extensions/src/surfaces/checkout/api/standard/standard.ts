@@ -244,6 +244,22 @@ export interface CartMetafield {
 }
 
 /**
+ * Identifies a cart metafield by its namespace and key, the way the Storefront API's `cart.metafields(identifiers: [...])` query does.
+ * @publicDocs
+ */
+export interface CartMetafieldIdentifier {
+  /**
+   * The namespace of the metafield to read, such as `'custom'` for an open namespace or `'$app:custom'` for one your app owns. The fully qualified reserved namespace format such as `app--{your-app-id}[--{optional-namespace}]` isn't supported.
+   */
+  namespace: string;
+
+  /**
+   * The key of the metafield to read, such as `'gift_message'`.
+   */
+  key: string;
+}
+
+/**
  * The Shopify resource that a metafield is attached to. Each entry identifies a specific resource by its type and globally-unique ID, so you can trace where the data comes from.
  * @publicDocs
  */
@@ -611,6 +627,20 @@ export interface StandardApi<Target extends ExtensionTarget = ExtensionTarget> {
    * {% include /apps/checkout/privacy-icon.md %} Requires access to [protected customer data](https://shopify.dev/docs/apps/store/data-protection/protected-customer-data).
    */
   appMetafields: SubscribableSignalLike<AppMetafieldEntry[]>;
+
+  /**
+   * Reads the cart [metafields](https://shopify.dev/docs/apps/build/custom-data/metafields) matching the given namespace and key pairs, and returns them as a subscribable that updates whenever those metafields change.
+   *
+   * Unlike `appMetafields`, the keys don't have to be declared in `shopify.extension.toml`, so you can read metafields whose keys are only known at runtime, such as ones the merchant configured.
+   *
+   * Metafields in a namespace your app owns are visible only to your app. Metafields in an open namespace are visible to every app, the same way they are in the Storefront API. To read a metafield your app owns, use the `$app` format, such as `'$app:custom'`; the fully qualified reserved namespace format such as `app--{your-app-id}[--{optional-namespace}]` isn't supported.
+   *
+   * @param identifiers - The namespace and key pairs of the cart metafields to read.
+   * @returns A subscribable list holding the cart metafields that exist and match.
+   */
+  getCartMetafields(
+    identifiers: CartMetafieldIdentifier[],
+  ): SubscribableSignalLike<CartMetafield[]>;
 
   /**
    * The custom key-value attributes attached to the cart or checkout. These are set by the buyer or by an extension using `applyAttributeChange()`. The list is empty if no attributes have been added.
