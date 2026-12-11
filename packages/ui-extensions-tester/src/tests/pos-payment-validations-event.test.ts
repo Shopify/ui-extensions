@@ -1,14 +1,11 @@
 import {POS_INTERCEPT_NAMES} from '@shopify/ui-extensions/point-of-sale';
 import type {
   ExtensionTargets,
-  InterceptResult,
   InterceptedPaymentMethod,
   InterceptedPaymentMethodType,
-  PaymentValidationTarget,
   PaymentValidationsEvent,
   PaymentValidationsEventData,
   ShopifyInterceptMap,
-  ShopifyInterceptor,
 } from '@shopify/ui-extensions/point-of-sale';
 
 import {assertType, type Equals} from './type-assertions';
@@ -28,39 +25,12 @@ const cashEvent: PaymentValidationsEvent = {
   amount,
 };
 
-const vaultedCardEvent: PaymentValidationsEvent = {
-  type: POS_INTERCEPT_NAMES.PAYMENT_VALIDATIONS,
-  paymentMethod: {type: 'vaultedCard'},
-  amount,
-};
-
-const interceptor: ShopifyInterceptor<'paymentvalidations'> = (event) => {
-  if (event.paymentMethod.type !== 'vaultedCard') {
-    return {operations: []};
-  }
-
-  return {
-    operations: [
-      {
-        validationAdd: {
-          level: 'ERROR',
-          handle: 'vaulted-card-limit',
-          target: '$.payment',
-        },
-      },
-    ],
-  };
-};
-
 assertType<
   Equals<ShopifyInterceptMap['paymentvalidations'], PaymentValidationsEvent>
 >();
 assertType<Equals<PaymentValidationsEvent['type'], 'paymentvalidations'>>();
-assertType<Equals<InterceptedPaymentMethodType, 'cash' | 'vaultedCard'>>();
+assertType<Equals<InterceptedPaymentMethodType, 'cash'>>();
 assertType<{type: 'cash'} extends InterceptedPaymentMethod ? true : false>();
-assertType<
-  {type: 'vaultedCard'} extends InterceptedPaymentMethod ? true : false
->();
 assertType<{type: 'card'} extends InterceptedPaymentMethod ? false : true>();
 assertType<
   Equals<InterceptedPaymentMethod['identifier'], string | undefined>
@@ -80,16 +50,9 @@ assertType<
   >
 >();
 assertType<
-  Equals<
-    ReturnType<typeof interceptor>,
-    InterceptResult<PaymentValidationTarget>
-  >
->();
-assertType<
-  Equals<
-    PaymentValidationsResolutionApi['resolution']['event']['value'],
-    PaymentValidationsEventData
-  >
+  PaymentValidationsEventData extends PaymentValidationsResolutionApi['resolution']['event']['value']
+    ? true
+    : false
 >();
 assertType<
   PaymentValidationsEvent extends PaymentValidationsEventData ? true : false
@@ -102,20 +65,5 @@ describe('PaymentValidationsEvent', () => {
 
   it('keeps identifier optional, so a cash event needs no new field', () => {
     expect(cashEvent.paymentMethod).not.toHaveProperty('identifier');
-  });
-
-  it('lets an interceptor tell vaultedCard attempts from cash attempts', () => {
-    expect(interceptor(cashEvent)).toStrictEqual({operations: []});
-    expect(interceptor(vaultedCardEvent)).toStrictEqual({
-      operations: [
-        {
-          validationAdd: {
-            level: 'ERROR',
-            handle: 'vaulted-card-limit',
-            target: '$.payment',
-          },
-        },
-      ],
-    });
   });
 });

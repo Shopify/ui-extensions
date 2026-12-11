@@ -46,7 +46,7 @@
         "./build/ts/surfaces/point-of-sale.d.ts"
       ],
       "pos.*": [
-        "./build/ts/surfaces/point-of-sale/targets/pos.*.d.ts"
+        "./build/ts/surfaces/point-of-sale/generated/targets/pos.*.d.ts"
       ],
       "preact": [
         "./build/ts/preact.d.ts"
@@ -109,7 +109,7 @@
       "require": "./build/cjs/surfaces/point-of-sale.js"
     },
     "./pos.*": {
-      "default": "./build/ts/surfaces/point-of-sale/targets/pos.*.d.ts"
+      "default": "./build/ts/surfaces/point-of-sale/generated/targets/pos.*.d.ts"
     },
     "./preact": {
       "types": "./build/ts/preact.d.ts",

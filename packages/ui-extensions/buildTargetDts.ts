@@ -268,3 +268,23 @@ export function buildTargetsDefinitions(
     console.log(`Created target definition for ${target.name}`);
   });
 }
+
+/**
+ * Copies the declaration files that the POS extension contracts generate into
+ * `src/surfaces/<surface>/generated`: TypeScript emits no declaration for a
+ * `.d.ts` source, and the generated target entries import the component files.
+ */
+export function copyGeneratedDeclarations(
+  packagePath: string,
+  surface: string,
+) {
+  const generated = `surfaces/${surface}/generated`;
+  for (const directory of ['components', 'targets']) {
+    const from = join(packagePath, 'src', generated, directory);
+    const to = join(packagePath, 'build/ts', generated, directory);
+    mkdirSync(to, {recursive: true});
+    readdirSync(from)
+      .filter((file) => file.endsWith('.d.ts'))
+      .forEach((file) => copyFileSync(join(from, file), join(to, file)));
+  }
+}

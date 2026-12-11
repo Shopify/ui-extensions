@@ -9,7 +9,6 @@ describe('pos.cart.line-item-details.action.render', () => {
       'pos.cart.line-item-details.action.render',
     );
 
-    expect(api.action).toBeUndefined();
     expect(api).not.toHaveProperty('action');
   });
 
