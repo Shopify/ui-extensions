@@ -1,0 +1,11 @@
+// Generated from the POS extension contracts. Do not edit.
+
+import '../components/Button.d.ts';
+import type {ExtensionTargets} from '../extension-targets';
+import '../globals';
+
+export type * from '../types';
+
+type Target = ExtensionTargets['pos.purchase.post.action.menu-item.render'];
+export type Api = Target['api'];
+export type Output = Target['output'];
