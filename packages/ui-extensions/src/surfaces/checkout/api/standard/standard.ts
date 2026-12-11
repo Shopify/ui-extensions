@@ -458,14 +458,14 @@ export interface Localization {
    * The resolved market metafields for the markets the buyer is currently
    * matched to. Only metafields that your extension requests with
    * `owner_type = "MARKET"` in its
-   * [`shopify.extension.toml`](https://shopify.dev/docs/api/checkout-ui-extensions/{API_VERSION}/configuration)
+   * [`shopify.extension.toml`](/docs/api/checkout-ui-extensions/{API_VERSION}/configuration)
    * file are returned. These metafields update reactively when the buyer's
    * markets change.
    *
    * App owned metafields are supported and are returned using the `$app`
    * format. The fully qualified reserved namespace format such as
    * `app--{your-app-id}[--{optional-namespace}]` isn't supported.
-   * See [app owned metafields](https://shopify.dev/docs/apps/build/custom-data/ownership#reserved-prefixes)
+   * See [app owned metafields](/docs/apps/build/custom-data/ownership#reserved-prefixes)
    * for more information.
    */
   marketsMetafields: SubscribableSignalLike<AppMetafield[]>;

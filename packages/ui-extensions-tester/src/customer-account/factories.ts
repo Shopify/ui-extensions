@@ -10,7 +10,6 @@ import type {
   CartDiscountAllocation,
   CartDiscountCode,
   AppMetafieldEntry,
-  AppMetafield,
 } from '@shopify/ui-extensions/customer-account';
 import {createSubscribableSignalLike} from '../mocks/signals';
 import {createMockI18n} from '../mocks/i18n';
@@ -115,7 +114,7 @@ function createOrderStatusAndStandardApiProperties<T extends ExtensionTarget>(
       extensionLanguage: createSubscribableSignalLike(createLanguage()),
       country: createSubscribableSignalLike(undefined),
       market: createSubscribableSignalLike(undefined),
-      marketsMetafields: createSubscribableSignalLike([] as AppMetafield[]),
+      marketsMetafields: createSubscribableSignalLike([]),
     },
     note: createSubscribableSignalLike(undefined as string | undefined),
     order: createSubscribableSignalLike({
