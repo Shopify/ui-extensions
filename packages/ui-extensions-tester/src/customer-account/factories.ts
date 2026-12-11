@@ -114,6 +114,7 @@ function createOrderStatusAndStandardApiProperties<T extends ExtensionTarget>(
       extensionLanguage: createSubscribableSignalLike(createLanguage()),
       country: createSubscribableSignalLike(undefined),
       market: createSubscribableSignalLike(undefined),
+      marketsMetafields: createSubscribableSignalLike([]),
     },
     note: createSubscribableSignalLike(undefined as string | undefined),
     order: createSubscribableSignalLike({

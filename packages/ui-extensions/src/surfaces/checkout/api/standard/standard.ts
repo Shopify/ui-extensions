@@ -453,6 +453,22 @@ export interface Localization {
    * @deprecated This `market` field will be removed in a future version of the API.
    */
   market: SubscribableSignalLike<Market | undefined>;
+
+  /**
+   * The resolved market metafields for the markets the buyer is currently
+   * matched to. Only metafields that your extension requests with
+   * `owner_type = "MARKET"` in its
+   * [`shopify.extension.toml`](/docs/api/checkout-ui-extensions/{API_VERSION}/configuration)
+   * file are returned. These metafields update reactively when the buyer's
+   * markets change.
+   *
+   * App owned metafields are supported and are returned using the `$app`
+   * format. The fully qualified reserved namespace format such as
+   * `app--{your-app-id}[--{optional-namespace}]` isn't supported.
+   * See [app owned metafields](/docs/apps/build/custom-data/ownership#reserved-prefixes)
+   * for more information.
+   */
+  marketsMetafields: SubscribableSignalLike<AppMetafield[]>;
 }
 
 /** @publicDocs */
@@ -607,6 +623,9 @@ export interface StandardApi<Target extends ExtensionTarget = ExtensionTarget> {
    * in the cart change.
    *
    * App owned metafields are supported and are returned using the `$app` format. The fully qualified reserved namespace format such as `app--{your-app-id}[--{optional-namespace}]` isn't supported. See [app owned metafields](https://shopify.dev/docs/apps/build/custom-data/ownership#reserved-prefixes) for more information.
+   *
+   * Metafields that your extension requests with `owner_type = "MARKET"`
+   * aren't returned here. Use `localization.marketsMetafields` instead.
    *
    * {% include /apps/checkout/privacy-icon.md %} Requires access to [protected customer data](https://shopify.dev/docs/apps/store/data-protection/protected-customer-data).
    */

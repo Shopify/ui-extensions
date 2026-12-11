@@ -111,6 +111,7 @@ function createMockStandardApi<T extends ExtensionTarget>(
         acceptedAddressInputFields: [...FLAT_ADDRESS_INPUT_FIELDS],
       }),
       market: createSubscribableSignalLike(undefined),
+      marketsMetafields: createSubscribableSignalLike([]),
     },
     note: createSubscribableSignalLike(undefined),
     query: async () => ({data: undefined, errors: []}),

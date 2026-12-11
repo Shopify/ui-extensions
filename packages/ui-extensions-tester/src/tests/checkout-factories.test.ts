@@ -24,6 +24,18 @@ describe('checkout localization factory', () => {
       acceptedAddressInputFields: FLAT_ADDRESS_INPUT_FIELDS,
     });
   });
+
+  it('gives the market metafields an empty list', () => {
+    const api = createMockCheckoutTargetApi('purchase.checkout.block.render');
+
+    expect(api.localization.marketsMetafields.value).toStrictEqual([]);
+  });
+
+  it('gives Thank you targets the market metafields too', () => {
+    const api = createMockCheckoutTargetApi('purchase.thank-you.block.render');
+
+    expect(api.localization.marketsMetafields.value).toStrictEqual([]);
+  });
 });
 
 describe('address autocomplete factories', () => {
