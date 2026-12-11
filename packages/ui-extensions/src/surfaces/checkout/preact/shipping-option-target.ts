@@ -5,13 +5,16 @@ import type {ShippingOptionItemRenderMode} from '../api/shipping/shipping-option
 
 import {useApi} from './api';
 import {ExtensionHasNoTargetError} from './errors';
+import {isCheckoutBlock} from './is-checkout-block';
 import {useSubscription} from './subscription';
 
 /**
- * Returns the shipping option the extension is attached to. This hook can only be used by extensions in the following
+ * Returns the shipping option the extension is attached to. This hook is available on the following
  * extension targets:
  * - `purchase.checkout.shipping-option-item.render-after`
  * - `purchase.checkout.shipping-option-item.details.render`
+ *
+ * From API version `2027-01`, checkout blocks placed in either shipping option item slot can also use this hook.
  * @publicDocs
  */
 export function useShippingOptionTarget(): {
@@ -23,10 +26,15 @@ export function useShippingOptionTarget(): {
   renderMode: ShippingOptionItemRenderMode;
 } {
   const api = useApi<
+    | 'purchase.checkout.block.render'
     | 'purchase.checkout.shipping-option-item.render-after'
     | 'purchase.checkout.shipping-option-item.details.render'
   >();
-  if (!api.target || api.isTargetSelected === undefined) {
+  if (
+    !api.target ||
+    api.isTargetSelected === undefined ||
+    (isCheckoutBlock(api) && !api.renderMode)
+  ) {
     throw new ExtensionHasNoTargetError(
       'useShippingOptionTarget',
       api.extension.target,

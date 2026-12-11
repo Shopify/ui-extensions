@@ -332,6 +332,14 @@ function getNestedApis(apiName) {
 
 // APIs that are composites — list their documented constituent APIs instead of themselves
 const COMPOSITE_API_DECOMPOSITION = {
+  BlockSlotApi: [
+    'CartLineItemApi',
+    'ShippingOptionItemApi',
+    'PickupLocationItemApi',
+    'ShippingOptionListApi',
+    'PickupLocationListApi',
+    'PickupPointListApi',
+  ],
   StandardApi: [
     'AddressesApi',
     'AnalyticsApi',
