@@ -1,5 +1,14 @@
 # @shopify/ui-extensions-tester
 
+## 2027.1.0-rc.9
+
+### Patch Changes
+
+- [#4839](https://github.com/Shopify/ui-extensions/pull/4839) [`2b01aac`](https://github.com/Shopify/ui-extensions/commit/2b01aac3808f99e755b46aa17bccdb6339efec79) Thanks [@SyndicateGit](https://github.com/SyndicateGit)! - Add `shopify.localization.marketsMetafields` to checkout UI extensions and to the order status `localization` of customer account UI extensions. It's a signal of the resolved market metafields that the extension requests with `owner_type = "MARKET"` in its `shopify.extension.toml`.
+
+- Updated dependencies [[`2b802c4`](https://github.com/Shopify/ui-extensions/commit/2b802c4d6000c60c415723f8e7c17010226cfdd3), [`2b01aac`](https://github.com/Shopify/ui-extensions/commit/2b01aac3808f99e755b46aa17bccdb6339efec79), [`bb1d3b2`](https://github.com/Shopify/ui-extensions/commit/bb1d3b26ac7522c1cb530607fb5cb0f1a4e065af)]:
+  - @shopify/ui-extensions@2027.1.0-rc.9
+
 ## 2027.1.0-rc.8
 
 ### Minor Changes
