@@ -57,7 +57,7 @@ interface CartBase {
    */
   lineItems: CartLineItem[];
   /**
-   * The cart's [metafields](https://shopify.dev/docs/apps/build/custom-data/metafields). Set them with `shopify.applyMetafieldChange()`, which is only available on the targets that have the Cart API. Targets with a read-only cart, such as `pos.app.ready.data`, can read metafields here but can't change them.
+   * The cart's [metafields](https://shopify.dev/docs/apps/build/custom-data/metafields). Extensions can read them here, but can't change them: `shopify.applyMetafieldChange()` returns an error for a cart change. To set a value, set it on a line item.
    *
    * Lists the metafields in shared namespaces, such as `custom`, and the metafields in the reserved namespace of the app that owns the extension. Metafields in other apps' reserved namespaces aren't included. Always empty in `'Return'` and `'Exchange'` carts, which can't have cart metafields.
    *
@@ -447,7 +447,7 @@ export interface Discount {
 }
 
 /**
- * Optional configuration for `addLineItem`. Lets a single call create a line item and decorate it with line-item properties, avoiding the extra native call and cart sync of a separate `addLineItemProperties` call.
+ * Optional configuration for `addLineItem`. Lets a single call create a line item and decorate it with metafields or line-item properties, avoiding the extra native call and cart sync of a separate `shopify.applyMetafieldChange()` or `addLineItemProperties` call.
  * @publicDocs
  */
 export interface AddLineItemOptions {
@@ -457,11 +457,13 @@ export interface AddLineItemOptions {
   properties?: Record<string, string>;
 
   /**
-   * [Metafields](https://shopify.dev/docs/apps/build/custom-data/metafields) to set on the newly created line item, at most 25. Equivalent to calling `shopify.applyMetafieldChange()` with an `updateCartLineMetafield` change for each metafield, but applied in the same operation. A metafield without a `namespace` uses the app-reserved namespace (`$app`) of the app that owns the extension.
+   * [Metafields](https://shopify.dev/docs/apps/build/custom-data/metafields) to set on the newly created line item, at most 25. Equivalent to calling `shopify.applyMetafieldChange()` with an `updateCartLineMetafield` change for each metafield, but applied in the same operation, with the same rules (see `applyMetafieldChange()`). A metafield without a `namespace` uses the app-reserved namespace (`$app`) of the app that owns the extension.
    *
    * POS shows each metafield under the new line item in the cart, as `key: value`, unless its key starts with `_` or its value is empty. See `applyMetafieldChange()`.
    *
    * If a metafield is invalid, the line item isn't added and `addLineItem` throws.
+   *
+   * A line item never merges with a line item of the same variant that has other metafields: `addLineItem` then adds a new line item.
    *
    * Only available on API version `2027-01` and later, on POS version 12.0.0 and later.
    */

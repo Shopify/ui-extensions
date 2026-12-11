@@ -128,13 +128,13 @@ export interface MutableCartApiContent {
   /**
    * Add a product variant to the cart by its numeric `ID` with the specified quantity. Returns the `UUID` of the newly added line item, or an empty string if the user dismissed an oversell guard modal. Throws an error if POS fails to add the line item due to validation or system errors.
    *
-   * Pass `options` to attach line-item properties in the same operation, instead of following up with a separate `addLineItemProperties` call.
+   * Pass `options` to attach metafields or line-item properties in the same operation, instead of following up with a separate `shopify.applyMetafieldChange()` or `addLineItemProperties` call. Metafields follow the rules of `shopify.applyMetafieldChange()`. If a metafield is invalid, no line item is added, and the call throws.
    *
    * @param variantId the product variant's numeric ID to add to the cart
    * @param quantity the number of this variant to add to the cart
-   * @param options optional line-item properties to apply to the new line item in the same operation
+   * @param options optional metafields and line-item properties to apply to the new line item in the same operation
    * @returns {string} the UUID of the line item added, or the empty string if the user dismissed an oversell guard modal
-   * @throws {Error} if POS fails to add the line item
+   * @throws {Error} if POS fails to add the line item, or if a metafield is invalid
    */
   addLineItem(
     variantId: number,
