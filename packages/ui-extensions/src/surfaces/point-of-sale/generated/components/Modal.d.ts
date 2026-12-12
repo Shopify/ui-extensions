@@ -19,14 +19,14 @@ declare const tagName = 's-modal';
 
 declare global {
   interface HTMLElementTagNameMap {
-    [tagName]: ModalJSXProps & HTMLElement;
+    [tagName]: Omit<ModalJSXProps, 'primaryAction' | 'secondaryActions'> & HTMLElement;
   }
 }
 
 declare module 'preact' {
   namespace createElement.JSX {
     interface IntrinsicElements {
-      [tagName]: IntrinsicElementProps<ModalJSXProps>;
+      [tagName]: IntrinsicElementProps<Omit<ModalJSXProps, 'primaryAction' | 'secondaryActions'>>;
     }
   }
 }

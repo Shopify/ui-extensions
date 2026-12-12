@@ -19,14 +19,14 @@ declare const tagName = 's-banner';
 
 declare global {
   interface HTMLElementTagNameMap {
-    [tagName]: BannerJSXProps & HTMLElement;
+    [tagName]: Omit<BannerJSXProps, 'primaryAction'> & HTMLElement;
   }
 }
 
 declare module 'preact' {
   namespace createElement.JSX {
     interface IntrinsicElements {
-      [tagName]: IntrinsicElementProps<BannerJSXProps>;
+      [tagName]: IntrinsicElementProps<Omit<BannerJSXProps, 'primaryAction'>>;
     }
   }
 }

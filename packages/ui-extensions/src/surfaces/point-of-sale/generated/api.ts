@@ -1,7 +1,7 @@
 // Generated from the POS extension contracts. Do not edit.
 
 import type {ReadonlySignalLike} from '../../../shared';
-import type {AddLineItemOptions, Address, ApiVersion, AttributedStaffId, CameraMediaOptions, CameraMediaResponse, Cart, CartDiscountType, CartLineItem, CartUpdateInput, CartValidationsEvent, CartValidationsEventData, ConnectivityState, CustomSale, Customer, ExtensionCapability, InterceptResult, LineItemDiscountType, MetafieldChange, MetafieldChangeResult, PaginationParams, PaymentValidationsEvent, PaymentValidationsEventData, PinPadOptions, PinValidationResult, PrintOptions, Printer, Product, ProductMultipleResourceResult, ProductPaginatedResult, ProductSearchParams, ProductVariant, ProductVariantMultipleResourceResult, ProductVariantPaginatedResult, ReceiptTransaction, ResolutionSaveHandler, ScannerSource, ScannerSubscriptionResult, Session, SetLineItemDiscountInput, SetLineItemPropertiesInput, SetLineItemSellingPlanInput, ShopifyEventMap, StaffMember, StorageKey, StorageSchema} from './types';
+import type {AddLineItemOptions, Address, ApiVersion, AttributedStaffId, CameraMediaOptions, CameraMediaResponse, Cart, CartDiscountType, CartLineItem, CartUpdateInput, CartValidationTarget, CartValidationsEventData, ConnectivityState, CustomSale, Customer, ExtensionCapability, LineItemDiscountType, MetafieldChange, MetafieldChangeResult, PaginationParams, PaymentValidationTarget, PaymentValidationsEventData, PinPadOptions, PinValidationResult, PrintOptions, Printer, Product, ProductMultipleResourceResult, ProductPaginatedResult, ProductSearchParams, ProductVariant, ProductVariantMultipleResourceResult, ProductVariantPaginatedResult, ReceiptTransaction, ResolutionSaveHandler, ScannerSource, ScannerSubscriptionResult, Session, SetLineItemDiscountInput, SetLineItemPropertiesInput, SetLineItemSellingPlanInput, ShopifyEventMap, ShopifyInterceptMap, StaffMember, StorageKey, StorageSchema, ValidationAdd} from './types';
 import type {ExtensionTarget} from './extension-targets';
 
 export * from './types';
@@ -980,7 +980,7 @@ export interface InterceptApi {
    * Register an interceptor for a POS host workflow that can be blocked.
    * Returns a function that unregisters the interceptor.
    */
-  intercept: {(type: 'cartvalidations', interceptor: (event: CartValidationsEvent) => InterceptResult): () => void; (type: 'paymentvalidations', interceptor: (event: PaymentValidationsEvent) => InterceptResult): () => void};
+  intercept: { (type: 'cartvalidations', interceptor: (event: ShopifyInterceptMap['cartvalidations']) => { operations: { validationAdd?: ValidationAdd & { target?: CartValidationTarget } }[] }): () => void; (type: 'paymentvalidations', interceptor: (event: ShopifyInterceptMap['paymentvalidations']) => { operations: { validationAdd?: ValidationAdd & { target?: PaymentValidationTarget } }[] }): () => void; };
 }
 
 export interface RemoveEventListenerApi {
@@ -995,7 +995,7 @@ export interface SetSignalsApi {
   /**
    * Makes the host's signals signals of the extension's own Preact `Signal` class during bootstrap, as `@shopify/ui-extensions/preact` does when its module loads. The first call that succeeds before the extension target starts changes each host signal in place: the signal keeps its identity and its value, and Preact renders it and tracks it. Signals that the host makes later are of that class too. The signals stay read-only. A call after that, or once the extension target has started, does nothing. This extension-visible entry point ships without appearing in public documentation.
    */
-  setSignals: { (implementation: typeof import('@preact/signals').Signal): void; };
+  setSignals: (implementation: unknown) => void;
 }
 
 export interface TransactionApi {

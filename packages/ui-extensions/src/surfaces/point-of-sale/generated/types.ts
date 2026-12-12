@@ -98,6 +98,11 @@ export type AlignItemsKeyword = 'normal' | 'stretch' | 'baseline' | 'first basel
 export type ApiVersion = '2023-04' | '2023-07' | '2023-10' | '2024-01' | '2024-04' | '2024-07' | '2024-10' | '2025-01' | '2025-04' | 'unstable' | '2025-07' | '2025-10' | '2026-01' | '2026-04' | '2026-07' | '2026-10' | '2027-01';
 
 /**
+ * The result of `applyMetafieldChange()`: one result for one change, and one result for each change, in the same order, for a list of changes.
+ */
+export type ApplyMetafieldChangeResult = MetafieldChangeResult | MetafieldChangeResult[];
+
+/**
  * A staff member ID, or `undefined` to clear the attribution.
  */
 export type AttributedStaffId = number | undefined;
@@ -1900,13 +1905,17 @@ export interface NavigationEventMap {
  */
 export interface NavigationHistoryEntry {
   /**
+   * Returns a clone of the available state associated with this history entry. Use to retrieve navigation state data that was passed during navigation or to implement state-based navigation logic.
+   */
+  getState: () => unknown;
+  /**
    * A unique, UA-generated value that represents the history entry's slot in the entries list rather than the entry itself. Use for tracking navigation history or implementing navigation-based logic.
    */
   key: string;
   /**
-   * The URL of this history entry. Returns `null` if no URL is associated with the entry. Use for URL-based navigation logic, deep-linking, or displaying current location information.
+   * The URL of this history entry. Use for URL-based navigation logic, deep-linking, or displaying current location information.
    */
-  url?: string;
+  url: string;
 }
 
 /**

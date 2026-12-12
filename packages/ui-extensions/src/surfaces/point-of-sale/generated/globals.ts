@@ -30,12 +30,7 @@ export interface Navigation {
   /**
    * Returns a `NavigationHistoryEntry` object representing the location the user is currently navigated to. Use to access current URL, navigation state, or implement navigation-aware functionality based on the current location.
    */
-  currentEntry: NavigationHistoryEntry & {
-    /**
-     * Returns a clone of the available state associated with this history entry. Use to retrieve navigation state data that was passed during navigation or to implement state-based navigation logic.
-     */
-    getState(): unknown;
-  };
+  currentEntry: NavigationHistoryEntry;
   /**
    * Navigates to a specific URL, updating any provided state in the history entries list. The promise does not wait for the native screen transition to finish; listen for `navigatesuccess` on the screen that becomes active to know when it has finished appearing. Use for programmatic navigation between screens, implementing custom navigation controls, or deep-linking to specific modal states.
    * @param url The URL to navigate to.

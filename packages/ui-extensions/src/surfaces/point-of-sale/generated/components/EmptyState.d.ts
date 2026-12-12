@@ -14,14 +14,14 @@ declare const tagName = 's-empty-state';
 
 declare global {
   interface HTMLElementTagNameMap {
-    [tagName]: EmptyStateJSXProps & HTMLElement;
+    [tagName]: Omit<EmptyStateJSXProps, 'graphic' | 'primaryAction' | 'secondaryActions'> & HTMLElement;
   }
 }
 
 declare module 'preact' {
   namespace createElement.JSX {
     interface IntrinsicElements {
-      [tagName]: IntrinsicElementProps<EmptyStateJSXProps>;
+      [tagName]: IntrinsicElementProps<Omit<EmptyStateJSXProps, 'graphic' | 'primaryAction' | 'secondaryActions'>>;
     }
   }
 }

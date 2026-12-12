@@ -14,14 +14,14 @@ declare const tagName = 's-pos-list';
 
 declare global {
   interface HTMLElementTagNameMap {
-    [tagName]: POSListJSXProps & HTMLElement;
+    [tagName]: Omit<POSListJSXProps, 'header'> & HTMLElement;
   }
 }
 
 declare module 'preact' {
   namespace createElement.JSX {
     interface IntrinsicElements {
-      [tagName]: IntrinsicElementProps<POSListJSXProps>;
+      [tagName]: IntrinsicElementProps<Omit<POSListJSXProps, 'header'>>;
     }
   }
 }

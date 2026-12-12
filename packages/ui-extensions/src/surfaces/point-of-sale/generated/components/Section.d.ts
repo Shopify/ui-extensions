@@ -19,14 +19,14 @@ declare const tagName = 's-section';
 
 declare global {
   interface HTMLElementTagNameMap {
-    [tagName]: SectionJSXProps & HTMLElement;
+    [tagName]: Omit<SectionJSXProps, 'secondaryActions'> & HTMLElement;
   }
 }
 
 declare module 'preact' {
   namespace createElement.JSX {
     interface IntrinsicElements {
-      [tagName]: IntrinsicElementProps<SectionJSXProps>;
+      [tagName]: IntrinsicElementProps<Omit<SectionJSXProps, 'secondaryActions'>>;
     }
   }
 }

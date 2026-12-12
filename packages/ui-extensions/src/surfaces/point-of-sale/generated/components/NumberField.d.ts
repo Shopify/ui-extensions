@@ -14,14 +14,14 @@ declare const tagName = 's-number-field';
 
 declare global {
   interface HTMLElementTagNameMap {
-    [tagName]: NumberFieldJSXProps & HTMLElement;
+    [tagName]: Omit<NumberFieldJSXProps, 'accessory'> & HTMLElement;
   }
 }
 
 declare module 'preact' {
   namespace createElement.JSX {
     interface IntrinsicElements {
-      [tagName]: IntrinsicElementProps<NumberFieldJSXProps>;
+      [tagName]: IntrinsicElementProps<Omit<NumberFieldJSXProps, 'accessory'>>;
     }
   }
 }

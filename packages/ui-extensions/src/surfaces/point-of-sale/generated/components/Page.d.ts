@@ -19,14 +19,14 @@ declare const tagName = 's-page';
 
 declare global {
   interface HTMLElementTagNameMap {
-    [tagName]: PageJSXProps & HTMLElement;
+    [tagName]: Omit<PageJSXProps, 'aside' | 'secondaryActions'> & HTMLElement;
   }
 }
 
 declare module 'preact' {
   namespace createElement.JSX {
     interface IntrinsicElements {
-      [tagName]: IntrinsicElementProps<PageJSXProps>;
+      [tagName]: IntrinsicElementProps<Omit<PageJSXProps, 'aside' | 'secondaryActions'>>;
     }
   }
 }

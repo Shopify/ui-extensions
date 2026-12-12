@@ -19,14 +19,14 @@ declare const tagName = 's-pos-block';
 
 declare global {
   interface HTMLElementTagNameMap {
-    [tagName]: PosBlockJSXProps & HTMLElement;
+    [tagName]: Omit<PosBlockJSXProps, 'secondaryActions'> & HTMLElement;
   }
 }
 
 declare module 'preact' {
   namespace createElement.JSX {
     interface IntrinsicElements {
-      [tagName]: IntrinsicElementProps<PosBlockJSXProps>;
+      [tagName]: IntrinsicElementProps<Omit<PosBlockJSXProps, 'secondaryActions'>>;
     }
   }
 }

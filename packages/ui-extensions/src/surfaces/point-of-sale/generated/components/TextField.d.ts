@@ -14,14 +14,14 @@ declare const tagName = 's-text-field';
 
 declare global {
   interface HTMLElementTagNameMap {
-    [tagName]: TextFieldJSXProps & HTMLElement;
+    [tagName]: Omit<TextFieldJSXProps, 'accessory'> & HTMLElement;
   }
 }
 
 declare module 'preact' {
   namespace createElement.JSX {
     interface IntrinsicElements {
-      [tagName]: IntrinsicElementProps<TextFieldJSXProps>;
+      [tagName]: IntrinsicElementProps<Omit<TextFieldJSXProps, 'accessory'>>;
     }
   }
 }
