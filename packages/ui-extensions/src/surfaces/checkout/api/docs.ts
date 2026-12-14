@@ -58,7 +58,7 @@ export interface Docs_Standard_LocalizedFieldsApi
 
 /** @publicDocs */
 export interface Docs_Standard_MetafieldsApi
-  extends Pick<StandardApi, 'appMetafields'> {}
+  extends Pick<StandardApi, 'appMetafields' | 'getCartMetafields'> {}
 /** @publicDocs */
 export interface Docs_Checkout_MetafieldsApi
   extends Pick<CheckoutApi, 'applyMetafieldChange'> {}
