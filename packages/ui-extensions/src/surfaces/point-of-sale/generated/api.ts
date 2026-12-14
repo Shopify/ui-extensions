@@ -298,7 +298,7 @@ export interface DeviceApiContent {
   /**
    * Retrieves the unique string identifier for the device. Returns a promise that resolves to the device ID. Use for device-specific data storage, analytics tracking, or implementing device-based permissions and configurations.
    * Note: While Shopify POS attempts to maintain a stable identifier, it is not guaranteed to be permanent and may change.
-   * @deprecated Use `shopify.session.deviceId` instead. It is the numeric ID of this POS device, the ID of its `PointOfSaleDevice` in the GraphQL Admin API. API version 2027-04 removes `getDeviceId()`.
+   * @deprecated Use `shopify.session.deviceId` instead. It is the numeric ID of this POS device in the shop, the number in its `PointOfSaleDevice` GID in the GraphQL Admin API. It is not the value that `getDeviceId()` returns. API version 2027-04 removes `getDeviceId()`.
    */
   getDeviceId(): Promise<string>;
   /**
@@ -809,7 +809,6 @@ export interface SessionApiContent {
    *
    * @example 123456
    * @see [Global IDs documentation](https://shopify.dev/docs/api/usage/gids) for more about GID format and structure
-   * @see [device.getDeviceId()](https://shopify.dev/docs/api/pos-ui-extensions/latest/target-apis/platform-apis/device-api) for physical device identifier (UUID format)
    */
   deviceId: number;
   /**
