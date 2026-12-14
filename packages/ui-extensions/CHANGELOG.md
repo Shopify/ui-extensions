@@ -1,5 +1,11 @@
 # @shopify/ui-extensions
 
+## 2027.1.0-rc.10
+
+### Minor Changes
+
+- [#4833](https://github.com/Shopify/ui-extensions/pull/4833) [`432efd3`](https://github.com/Shopify/ui-extensions/commit/432efd328a84a92d98346d4447b71804f166cda8) Thanks [@avocadomayo](https://github.com/avocadomayo)! - Add `shopify.getCartMetafields(identifiers)` to the Checkout standard API and the `useCartMetafields(identifiers)` Preact hook, for reading cart metafields whose keys aren't declared in `shopify.extension.toml`. Each returns the cart metafields that match the given namespace and key pairs. The tester's mock `getCartMetafields()` returns an empty list, and `createGetCartMetafieldsResult()` builds the value a mocked `getCartMetafields()` returns.
+
 ## 2027.1.0-rc.9
 
 ### Minor Changes
