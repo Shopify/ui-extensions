@@ -11,6 +11,7 @@
     "app-events-checkout-customer-account",
     "buyer-journey-step-handles-2027-01-rc",
     "checkout-cart-line-metafields",
+    "checkout-get-cart-metafields",
     "localization-markets-metafields-2027-01-rc",
     "pos-app-events",
     "pos-apply-metafield-change",
