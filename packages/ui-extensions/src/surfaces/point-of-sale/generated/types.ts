@@ -15,7 +15,7 @@ export type Slot = unknown;
 export type AddLineItemMetafields = MetafieldInput[];
 
 /**
- * Optional configuration for `addLineItem`. Lets a single call create a line item and decorate it with line-item properties, avoiding the extra native call and cart sync of a separate `addLineItemProperties` call.
+ * Optional configuration for `addLineItem`. Lets a single call create a line item and decorate it with metafields or line-item properties, avoiding the extra native call and cart sync of a separate `shopify.applyMetafieldChange()` or `addLineItemProperties` call.
  */
 export interface AddLineItemOptions {
   /**
@@ -23,9 +23,13 @@ export interface AddLineItemOptions {
    */
   properties?: Record<string, string>;
   /**
-   * [Metafields](/docs/apps/build/custom-data/metafields) to set on the newly created line item, at most 25. Equivalent to calling `shopify.applyMetafieldChange()` with an `updateCartLineMetafield` change for each metafield, but applied in the same operation. A metafield without a `namespace` uses the app-reserved namespace (`$app`) of the app that owns the extension.
+   * [Metafields](/docs/apps/build/custom-data/metafields) to set on the newly created line item, at most 25. Equivalent to calling `shopify.applyMetafieldChange()` with an `updateCartLineMetafield` change for each metafield, but applied in the same operation, with the same rules (see `shopify.applyMetafieldChange()`). A metafield without a `namespace` uses the app-reserved namespace (`$app`) of the app that owns the extension.
+   *
+   * POS shows each metafield under the new line item in the cart, as `key: value`, unless its key starts with `_` or its value is empty.
    *
    * If a metafield is invalid, the line item isn't added and `addLineItem` throws.
+   *
+   * A line item never merges with a line item of the same variant that has different metafields: `addLineItem` then adds a new line item.
    *
    * Only available on API version `2027-01` and later, on POS version 12.0.0 and later.
    */
@@ -477,7 +481,7 @@ export interface Cart {
    */
   lineItems: CartLineItem[];
   /**
-   * The cart's [metafields](/docs/apps/build/custom-data/metafields). Set them with `shopify.applyMetafieldChange()`, which is only available on the targets that have the Cart API. Targets with a read-only cart, such as `pos.app.ready.data`, can read metafields here but can't change them.
+   * The cart's [metafields](/docs/apps/build/custom-data/metafields). Extensions can read them here, but can't change them: `shopify.applyMetafieldChange()` returns an error for a cart change. To set a value, set it on a line item.
    *
    * Lists the metafields in shared namespaces, such as `custom`, and the metafields in the reserved namespace of the app that owns the extension. Metafields in other apps' reserved namespaces aren't included. Always empty in `'Return'` and `'Exchange'` carts, which can't have cart metafields.
    *
@@ -520,7 +524,9 @@ export interface CartLineItem {
    */
   isGiftCard: boolean;
   /**
-   * The line item's metafields. Set them with `shopify.applyMetafieldChange()` or with the `metafields` option of `addLineItem`, which are only available on the targets that have the Cart API. Targets with a read-only cart, such as `pos.app.ready.data`, can read metafields here but can't change them.
+   * The line item's metafields. Set them with `shopify.applyMetafieldChange()` or with the `metafields` option of `addLineItem`, which are only available on the targets where `shopify.cart` can change the cart. Targets with a read-only cart, such as `pos.app.ready.data`, can read metafields here but can't change them.
+   *
+   * POS shows each metafield under the line item in the cart, as `key: value`, unless its key starts with `_` or its value is empty. See `shopify.applyMetafieldChange()`.
    *
    * Lists the metafields in shared namespaces, such as `custom`, and the metafields in the reserved namespace of the app that owns the extension. Metafields in other apps' reserved namespaces aren't included. A line item keeps its metafields when its quantity changes, and two line items with the same variant but different metafields are never merged.
    *
@@ -590,7 +596,7 @@ export type CartLineItemTarget = `$.cart.lineItems['${string}']`;
 /**
  * A [metafield](/docs/apps/build/custom-data/metafields) on the cart or on one of its line items.
  *
- * Extensions set cart and line item metafields using `applyMetafieldChange()`. Unlike line item properties, metafields are typed, belong to the app that set them when they use an app-reserved namespace, and can be copied to the order when it's created.
+ * Extensions set line item metafields with `shopify.applyMetafieldChange()` or with the `metafields` option of `addLineItem`. Unlike line item properties, metafields are typed, belong to the app that set them when they use an app-reserved namespace, and can be copied to the order when it's created. See `shopify.applyMetafieldChange()` for the rules.
  */
 export interface CartMetafield {
   /**
@@ -598,7 +604,7 @@ export interface CartMetafield {
    */
   key: string;
   /**
-   * The namespace of the metafield, such as `'custom'` or the app-reserved `'$app'`. Together with `key`, this uniquely identifies the metafield on its owner (the cart or a line item).
+   * The namespace of the metafield, such as `'custom'`, or `'app--<app id>'` for the app-reserved namespace. A metafield read from the cart has the namespace that `$app` stands for, never `'$app'`. Together with `key`, this uniquely identifies the metafield on its owner (the cart or a line item).
    */
   namespace: string;
   /**
@@ -1651,8 +1657,8 @@ export interface LinkProps {
 /**
  * The input for `applyMetafieldChange()`. Use the `type` property to specify the operation.
  *
- * - `MetafieldUpdateCartChange` (`type: 'updateCartMetafield'`): Creates or updates a cart [metafield](/docs/apps/build/custom-data/metafields).
- * - `MetafieldRemoveCartChange` (`type: 'removeCartMetafield'`): Removes a cart metafield.
+ * - `MetafieldUpdateCartChange` (`type: 'updateCartMetafield'`): Creates or updates a cart [metafield](/docs/apps/build/custom-data/metafields). POS returns an error for it.
+ * - `MetafieldRemoveCartChange` (`type: 'removeCartMetafield'`): Removes a cart metafield. POS returns an error for it.
  * - `MetafieldUpdateCartLineChange` (`type: 'updateCartLineMetafield'`): Creates or updates a metafield on a line item.
  * - `MetafieldRemoveCartLineChange` (`type: 'removeCartLineMetafield'`): Removes a metafield from a line item.
  */
@@ -1704,19 +1710,19 @@ export type MetafieldChangeResultSuccessKind = 'success';
  */
 export interface MetafieldInput {
   /**
-   * The name of the metafield.
+   * The name of the metafield. POS shows a line item metafield in the cart as `key: value`, unless the key starts with `_` or the value is empty. See `shopify.applyMetafieldChange()`.
    */
   key: string;
   /**
-   * The namespace of the metafield. When omitted, the metafield is stored in the app-reserved namespace (`$app`) of the app that owns the extension.
+   * The namespace of the metafield. When omitted, the metafield is stored in the app-reserved namespace (`$app`) of the app that owns the extension. An extension can also write shared namespaces, such as `custom`. It can't write the reserved namespace of another app.
    */
   namespace?: string;
   /**
-   * The metafield's information type. Required because POS checks the value against its type when the change is applied, including while offline. See the [metafield types documentation](/docs/apps/build/custom-data/metafields/list-of-data-types) for a list of supported types.
+   * The metafield's information type. When an `ORDER_LINE_ITEM` metafield definition has the same namespace and key, this must be the type of the definition. POS checks values on the device when it can, and Shopify checks every value when it creates the order. See `shopify.applyMetafieldChange()`. See the [metafield types documentation](/docs/apps/build/custom-data/metafields/list-of-data-types) for a list of supported types.
    */
   type: string;
   /**
-   * The information to store in the metafield.
+   * The information to store in the metafield, at most 65,536 characters.
    */
   value: string;
 }
@@ -1724,7 +1730,7 @@ export interface MetafieldInput {
 /**
  * Removes a cart [metafield](/docs/apps/build/custom-data/metafields). Pass this to `applyMetafieldChange()` to delete a metafield by key and namespace.
  *
- * Only available in `'Checkout'` carts.
+ * POS returns an error for this change in every cart. To remove a value from a line item, use `MetafieldRemoveCartLineChange`.
  */
 export interface MetafieldRemoveCartChange {
   /**
@@ -1778,7 +1784,7 @@ export type MetafieldRemoveCartLineChangeKind = 'removeCartLineMetafield';
 /**
  * Creates or updates a cart [metafield](/docs/apps/build/custom-data/metafields). Pass this to `applyMetafieldChange()` to set a metafield value. If a metafield with the provided key and namespace doesn't already exist, then it gets created.
  *
- * Only available in `'Checkout'` carts.
+ * POS returns an error for this change in every cart. To set a value on a line item, use `MetafieldUpdateCartLineChange`.
  */
 export interface MetafieldUpdateCartChange {
   /**
@@ -1797,7 +1803,7 @@ export interface MetafieldUpdateCartChange {
 export type MetafieldUpdateCartChangeKind = 'updateCartMetafield';
 
 /**
- * Creates or updates a [metafield](/docs/apps/build/custom-data/metafields) on one cart line item. Pass this to `applyMetafieldChange()` to set a line item metafield value. If a metafield with the provided key and namespace doesn't already exist on the line item, then it gets created.
+ * Creates or updates a [metafield](/docs/apps/build/custom-data/metafields) on one cart line item. Pass this to `applyMetafieldChange()` to set a line item metafield value. If a metafield with the provided key and namespace doesn't already exist on the line item, then it gets created. A line item can have at most 25 metafields.
  *
  * Available on line items being sold, including the new items of an exchange. Not available on line items being returned.
  */

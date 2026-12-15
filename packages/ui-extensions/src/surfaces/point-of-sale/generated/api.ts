@@ -81,11 +81,11 @@ export interface CartApiContent {
   /**
    * Add a product variant to the cart by its numeric `ID` with the specified quantity. Returns the `UUID` of the newly added line item, or an empty string if the user dismissed an oversell guard modal. Throws an error if POS fails to add the line item due to validation or system errors.
    *
-   * Pass `options` to attach line-item properties in the same operation, instead of following up with a separate `addLineItemProperties` call.
+   * Pass `options` to attach metafields or line-item properties in the same operation, instead of following up with a separate `shopify.applyMetafieldChange()` or `addLineItemProperties` call. Metafields follow the rules of `shopify.applyMetafieldChange()`. If a metafield is invalid, no line item is added, and the call throws.
    * @param variantId the product variant's numeric ID to add to the cart
    * @param quantity the number of this variant to add to the cart
    * @param options optional line-item properties to apply to the new line item in the same operation
-   * @throws {Error} if POS fails to add the line item
+   * @throws {Error} if POS fails to add the line item, or if a metafield is invalid
    */
   addLineItem(variantId: number, quantity: number, options?: AddLineItemOptions): Promise<string>;
   /**
@@ -378,7 +378,11 @@ export interface ExtensionApiContent {
    * - `'block_checkout'`: the extension declares at least one intercept with
    *   `blocking = true`, and the merchant allowed the app to block checkout.
    *   It covers the checkout flow, not each event: an event that doesn't
-   *   declare blocking still can't return a blocking `ERROR`.
+   *   declare blocking still can't return a blocking `ERROR`. When the
+   *   extension runs from a local development server, only its
+   *   `cartvalidations` and `paymentvalidations` intercepts on the
+   *   `pos.app.ready.data` target count, and your consent in the POS Dev
+   *   Console takes the place of the merchant's.
    *
    * Return the same validation results whether or not `block_checkout` is
    * granted. Without it, POS shows the `ERROR` validations of blocking events
@@ -937,23 +941,29 @@ export interface AddEventListenerApi {
 
 export interface ApplyMetafieldChangeApi {
   /**
-   * Creates, updates, or removes one metafield on the cart or on one of its line items. Resolves with the result of the change. Only available on the targets that have the Cart API; see `MetafieldApi` for the list. This is the same method, with the same change and result types, as [`applyMetafieldChange()` in checkout UI extensions](/docs/api/checkout-ui-extensions/latest/apis/metafields).
+   * Creates, updates, or removes one metafield on one line item of the cart. Resolves with the result of the change. Only available on the targets where `shopify.cart` can change the cart, which are the targets of `shopify.cart.addLineItem()`, `pos.cart.validations.resolution.render` included. Targets with a read-only cart, such as `pos.app.ready.data` and `pos.payment.validations.resolution.render`, don't have it. Checkout UI extensions have a method with the same name and result types: [`applyMetafieldChange()` in checkout UI extensions](/docs/api/checkout-ui-extensions/latest/apis/metafields).
    *
-   * - A change without a `namespace` uses the app-reserved namespace (`$app`) of the app that owns the extension. Values in an app-reserved namespace are only visible to that app.
+   * - A change without a `namespace` uses the app-reserved namespace (`$app`) of the app that owns the extension. Other apps can't read values in an app-reserved namespace.
+   * - An extension can also write shared namespaces, such as `custom`. It can't write the reserved namespace of another app.
    * - Line item changes (`updateCartLineMetafield`, `removeCartLineMetafield`) are available on line items being sold, including the new items of an exchange. They return an error for line items being returned.
-   * - Cart changes (`updateCartMetafield`, `removeCartMetafield`) are only available in `'Checkout'` carts. They return an error in `'Return'` and `'Exchange'` carts.
-   * - On a sale, a value is copied to the order or its line item only when a matching order or order line item metafield definition has the [cart to order copyable](/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability enabled. Other values stay on the cart, where [Shopify Functions](/docs/apps/build/functions) can read them during checkout.
-   * - On an exchange, the values of each new line item are always copied to the order line item it creates.
+   * - Cart changes (`updateCartMetafield`, `removeCartMetafield`) return an error in every cart. Set the value on a line item instead.
+   * - A line item can have at most 25 metafields. A change that adds one more returns an error.
+   * - A value can have at most 65,536 characters, whatever its type. A longer value returns an error.
+   * - When an `ORDER_LINE_ITEM` metafield definition has the same namespace and key, the value must have the type of the definition and pass its validations. POS checks values on the device when it can, also while offline, and returns an error for a value that fails. Shopify checks every value when it creates the order.
+   * - On a sale, Shopify copies a value to the order line item only when, at the time the order is created, an `ORDER_LINE_ITEM` metafield definition with the same namespace and key has the [cart to order copyable](/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability enabled. Otherwise, the value isn't copied. For values in the app-reserved namespace, declare that definition in the app's [configuration](/docs/apps/build/metafields/definitions). For a shared namespace, such as `custom`, the merchant creates the definition.
+   * - On an exchange, a value of a new line item needs no cart to order copyable definition. Shopify copies it to the order line item that the exchange creates, unless Shopify refuses it. POS returns an error for a value whose type needs a metafield definition, such as `metaobject_reference`, on a new line item of an exchange.
+   * - Sending values to Shopify is best effort, and the extension isn't notified when a value is lost. If Shopify refuses a value during checkout or offline order creation, POS might drop that value (or all line item metafields on an offline order) to complete the sale, or payment might fail. If Shopify refuses a value of an exchange, POS creates the exchange without the metafields of its new line items.
+   * - POS shows each line item metafield under its line item in the cart, as `key: value`, in every namespace, the app-reserved namespace included. It doesn't show a metafield whose key starts with `_` or whose value is empty. These are the rules that POS already uses for line item properties.
+   * - Use a key that starts with `_` for a value that staff don't need to see, such as an internal ID. This hides the value from staff in the cart, not from other apps: in a shared namespace, such as `custom`, other apps' extensions can still read it. POS still sends the value with the sale, and the rules above decide whether it's copied to the order.
    *
    * This method doesn't reject. A change that can't be applied resolves with an `error` result, and the cart is left unchanged.
    *
-   * Creates, updates, or removes several metafields on the cart and its line items in one cart update. Resolves with one result per change, in the same order as `changes`. Cart and line item changes can be mixed in the same call. Only available on the targets that have the Cart API; see `MetafieldApi` for the list.
+   * Creates, updates, or removes several metafields on the line items of the cart in one cart update. Resolves with one result per change, in the same order as `changes`. Available on the same targets as a single change.
    *
-   * - Each result is what `applyMetafieldChange()` would return for that change on its own.
-   * - Changes are applied in order. A change that fails is skipped, and the changes after it are still applied. When two changes target the same metafield (same owner, namespace, and key), the later successful change wins.
-   * - All successful changes are applied in one cart update, so `cart.current` subscribers are notified once.
    * - A call accepts at most 25 changes. A longer list applies no change and resolves with an `error` result for every change.
-   * - Input that isn't a list of metafield changes applies no change and resolves with `error` results.
+   * - Each result is what `applyMetafieldChange()` would return for that change on its own. A cart change, or a list item that isn't a metafield change, resolves with an `error` result, and the other changes are still applied.
+   * - Changes are applied in order. A change that fails is skipped, and the changes after it are still applied. When two changes target the same metafield (same line item, namespace, and key), the later successful change wins.
+   * - All successful changes are applied in one cart update, so `cart.current` subscribers are notified once.
    *
    * The rules for each change are the same as for a single change. This method doesn't reject.
    */
