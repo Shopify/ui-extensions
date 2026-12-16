@@ -477,6 +477,14 @@ export interface Cart {
    */
   currency: string;
   /**
+   * Which Cart API methods are available right now. POS gives it only to an extension whose app is in POS's returns and exchanges pilot, else it's `undefined`.
+   */
+  capabilities?: CartCapabilities;
+  /**
+   * The kind of cart. POS gives it only to an extension whose app is in POS's returns and exchanges pilot, else it's `undefined`.
+   */
+  cartType?: CartType;
+  /**
    * An array of line items to set during bulk update. Completely replaces existing cart contents—removes all current items and adds the provided ones.
    */
   lineItems: CartLineItem[];
@@ -488,7 +496,136 @@ export interface Cart {
    * Only available on API version `2027-01` and later, on POS version 12.0.0 and later.
    */
   metafields: CartMetafield[];
+  /**
+   * The original order and the items selected for return. Only `'Return'` and `'Exchange'` carts have it.
+   */
+  return?: CartReturn;
 }
+
+/**
+ * Whether each Cart API method that changes the cart is available, by method name.
+ */
+export interface CartCapabilities {
+  /**
+   * Whether `addAddress` is available.
+   */
+  addAddress: CartMethodCapability;
+  /**
+   * Whether `addCartCodeDiscount` is available.
+   */
+  addCartCodeDiscount: CartMethodCapability;
+  /**
+   * Whether `addCartProperties` is available.
+   */
+  addCartProperties: CartMethodCapability;
+  /**
+   * Whether `addCustomSale` is available.
+   */
+  addCustomSale: CartMethodCapability;
+  /**
+   * Whether `addLineItem` is available.
+   */
+  addLineItem: CartMethodCapability;
+  /**
+   * Whether `addLineItemProperties` is available.
+   */
+  addLineItemProperties: CartMethodCapability;
+  /**
+   * Whether `addLineItemSellingPlan` is available.
+   */
+  addLineItemSellingPlan: CartMethodCapability;
+  /**
+   * Whether `applyCartDiscount` is available.
+   */
+  applyCartDiscount: CartMethodCapability;
+  /**
+   * Whether `bulkAddLineItemProperties` is available.
+   */
+  bulkAddLineItemProperties: CartMethodCapability;
+  /**
+   * Whether `bulkCartUpdate` is available.
+   */
+  bulkCartUpdate: CartMethodCapability;
+  /**
+   * Whether `bulkSetLineItemDiscounts` is available.
+   */
+  bulkSetLineItemDiscounts: CartMethodCapability;
+  /**
+   * Whether `clearCart` is available.
+   */
+  clearCart: CartMethodCapability;
+  /**
+   * Whether `deleteAddress` is available.
+   */
+  deleteAddress: CartMethodCapability;
+  /**
+   * Whether `removeAllDiscounts` is available.
+   */
+  removeAllDiscounts: CartMethodCapability;
+  /**
+   * Whether `removeCartDiscount` is available.
+   */
+  removeCartDiscount: CartMethodCapability;
+  /**
+   * Whether `removeCartProperties` is available.
+   */
+  removeCartProperties: CartMethodCapability;
+  /**
+   * Whether `removeCustomer` is available.
+   */
+  removeCustomer: CartMethodCapability;
+  /**
+   * Whether `removeLineItem` is available.
+   */
+  removeLineItem: CartMethodCapability;
+  /**
+   * Whether `removeLineItemDiscount` is available.
+   */
+  removeLineItemDiscount: CartMethodCapability;
+  /**
+   * Whether `removeLineItemProperties` is available.
+   */
+  removeLineItemProperties: CartMethodCapability;
+  /**
+   * Whether `removeLineItemSellingPlan` is available.
+   */
+  removeLineItemSellingPlan: CartMethodCapability;
+  /**
+   * Whether `setAttributedStaff` is available.
+   */
+  setAttributedStaff: CartMethodCapability;
+  /**
+   * Whether `setAttributedStaffToLineItem` is available.
+   */
+  setAttributedStaffToLineItem: CartMethodCapability;
+  /**
+   * Whether `setCustomer` is available.
+   */
+  setCustomer: CartMethodCapability;
+  /**
+   * Whether `setLineItemDiscount` is available.
+   */
+  setLineItemDiscount: CartMethodCapability;
+  /**
+   * Whether `updateDefaultAddress` is available.
+   */
+  updateDefaultAddress: CartMethodCapability;
+  /**
+   * Whether `updateLineItemQuantity` is available.
+   */
+  updateLineItemQuantity: CartMethodCapability;
+}
+
+/**
+ * Why a Cart API method isn't available.
+ *
+ * - `'POS_OUTDATED'`: The method needs a newer POS version.
+ * - `'UNSUPPORTED_IN_CART'`: This type of cart doesn't support the method, such as `bulkCartUpdate` in a return.
+ * - `'ORDER_NOT_EXCHANGEABLE'`: The original order can't be exchanged.
+ * - `'CART_LOCKED'`: POS has locked this change, for example while it processes a payment or refund.
+ * - `'UNKNOWN'`: Any other reason.
+ */
+export type CartCapabilityReason = 'POS_OUTDATED' | 'UNSUPPORTED_IN_CART' | 'ORDER_NOT_EXCHANGEABLE' | 'CART_LOCKED' | 'UNKNOWN';
 
 /**
  * Defines the type of discount applied at the cart level. Specifies whether the discount is percentage-based, fixed amount, or discount code redemption.
@@ -618,9 +755,47 @@ export interface CartMetafield {
 }
 
 /**
+ * Whether a Cart API method is available. When it isn't, `reason` says why. An available method can still fail, for example with invalid input.
+ */
+export interface CartMethodCapability {
+  /**
+   * Whether the method is available.
+   */
+  isAvailable: boolean;
+  /**
+   * Why the method isn't available. Only an unavailable method has it.
+   */
+  reason?: CartCapabilityReason;
+}
+
+/**
+ * The original order and the items selected for return.
+ */
+export interface CartReturn {
+  /**
+   * The items selected for return.
+   */
+  lineItems: ReturnLineItem[];
+  /**
+   * The order that's being returned. Its `name` is empty when POS doesn't know it.
+   */
+  order: Order;
+}
+
+/**
  * Targets the whole cart rather than a specific line item.
  */
 export type CartTarget = '$.cart';
+
+/**
+ * The kind of cart that a `Cart` represents.
+ *
+ * - `'Checkout'`: A regular sale.
+ * - `'Return'`: A return. The returned items are in `cart.return.lineItems`.
+ * - `'Exchange'`: A return with new items in exchange. The new items are in `cart.lineItems`.
+ * - `'Unsupported'`: A POS flow that extensions don't support. Extensions can't change the cart and shouldn't rely on its contents.
+ */
+export type CartType = 'Checkout' | 'Return' | 'Exchange' | 'Unsupported';
 
 /**
  * Specifies the parameters for updating cart information. Includes options for modifying customer data, notes, references, and other cart-level metadata.
@@ -2059,6 +2234,20 @@ export interface Operation {
 }
 
 /**
+ * The ID and name of an order or draft order.
+ */
+export interface Order {
+  /**
+   * The unique identifier for the order or draft order.
+   */
+  id: number;
+  /**
+   * The name of the order or draft order as configured by the merchant.
+   */
+  name: string;
+}
+
+/**
  * Represents a line item from an order, extending the base line item with current quantity and refund information.
  */
 export interface OrderLineItem {
@@ -3325,6 +3514,140 @@ export interface ReturnCompleteEvent {
  * The `transactionType` of a completed return.
  */
 export type ReturnCompleteKind = 'Return';
+
+/**
+ * An item selected for return. Staff choose the items, quantities, reasons and restocking in POS, so extensions can only read them.
+ */
+export interface ReturnLineItem {
+  /**
+   * Whether the item can be restocked.
+   */
+  canRestock: boolean;
+  /**
+   * The original order line item. Its `quantity` is the quantity originally ordered, when POS knows it. Its `price` already includes the line's discounts, except discount codes, and `discounts` lists them all.
+   */
+  lineItem: ReturnedOrderLineItem;
+  /**
+   * The ID of the original order line item.
+   */
+  orderLineItemId: number;
+  /**
+   * The quantity selected for return.
+   */
+  quantity: number;
+  /**
+   * The return reason, if one is selected.
+   */
+  returnReason?: ReturnReason;
+  /**
+   * The note for the return reason. Empty when there's no note.
+   */
+  returnReasonNote: string;
+  /**
+   * Whether the item will be restocked.
+   */
+  shouldRestock: boolean;
+  /**
+   * Identifies the returned item.
+   */
+  uuid: string;
+}
+
+/**
+ * A return reason from Shopify's return reason library.
+ */
+export interface ReturnReason {
+  /**
+   * The ID of the return reason.
+   */
+  id: number;
+  /**
+   * The display name of the return reason.
+   */
+  name: string;
+}
+
+/**
+ * The original order line item of an item selected for return: a `LineItem` whose `quantity` is the quantity originally ordered, when POS knows it.
+ */
+export interface ReturnedOrderLineItem {
+  /**
+   * The staff member 'ID' attributed to this line item. Returns 'undefined' if no staff attribution is set. Use for commission tracking and performance analytics.
+   */
+  attributedUserId?: number;
+  /**
+   * Bundle components for this line item. Only present for [product bundles](/docs/apps/build/product-merchandising/bundles). Each component represents an individual item within the bundle with its own tax information.
+   */
+  components?: LineItemComponent[];
+  /**
+   * An array of discount allocations applied to this line item, providing detailed breakdown of how discounts are distributed. Returns 'undefined' if no allocations exist. Use for enhanced discount tracking and reporting.
+   */
+  discountAllocations?: DiscountAllocation[];
+  /**
+   * An array of discounts applied to this line item. Empty array if no discounts are active. Use for displaying line item savings and discount details.
+   */
+  discounts: Discount[];
+  /**
+   * Determines whether this line item has selling plan groups (subscription options) available. Returns 'undefined' if selling plan information is unavailable. Use for displaying subscription options.
+   */
+  hasSellingPlanGroups?: boolean;
+  /**
+   * Determines whether this line item is a gift card. Gift cards have special handling requirements and business logic. Use for implementing gift card-specific workflows.
+   */
+  isGiftCard: boolean;
+  /**
+   * The unit price of the line item. Returns 'undefined' for custom sales without set prices. Use for pricing calculations and displays.
+   */
+  price?: number;
+  /**
+   * The product 'ID' this line item represents. Returns 'undefined' for custom sales or non-product items. Use for product-specific operations and linking to product details.
+   */
+  productId?: number;
+  /**
+   * The custom key-value properties attached to this line item. Empty object if no properties are set. Use for metadata, customization options, or integration data.
+   */
+  properties: Record<string, string>;
+  /**
+   * The quantity originally ordered. Returns 'undefined' when POS doesn't know it.
+   */
+  quantity?: number;
+  /**
+   * Determines whether this line item requires a selling plan (subscription) to be purchased. Returns 'undefined' if selling plan information is unavailable. Use for implementing subscription-based product handling.
+   */
+  requiresSellingPlan?: boolean;
+  /**
+   * The currently selected selling plan for this line item. Returns 'undefined' if no selling plan is applied. Contains selling plan details including 'ID', name, and delivery intervals. Use for subscription management and recurring purchase functionality.
+   */
+  sellingPlan?: SellingPlan;
+  /**
+   * The Stock Keeping Unit (SKU) identifier for this line item. Returns 'undefined' if no SKU is configured. Use for inventory tracking and product identification.
+   */
+  sku?: string;
+  /**
+   * An array of tax lines applied to this line item, containing tax amounts and rates. Use for detailed tax reporting and compliance.
+   */
+  taxLines: TaxLine[];
+  /**
+   * Determines whether this line item is subject to tax calculations. Use for tax computation, compliance, and pricing displays.
+   */
+  taxable: boolean;
+  /**
+   * The display title of the line item. Returns 'undefined' for items without titles. Use for customer-facing displays and cart item identification.
+   */
+  title?: string;
+  /**
+   * The unique identifier for this line item within the cart. Use for line item-specific operations like updates, removals, or property modifications.
+   */
+  uuid: string;
+  /**
+   * The product variant 'ID' this line item represents. Returns 'undefined' for custom sales or non-variant items. Use for variant-specific operations and product details.
+   */
+  variantId?: number;
+  /**
+   * The vendor or brand name for this line item. Returns 'undefined' if no vendor is set. Use for vendor-specific displays and organization.
+   */
+  vendor?: string;
+}
 
 /**
  * A completed sale.

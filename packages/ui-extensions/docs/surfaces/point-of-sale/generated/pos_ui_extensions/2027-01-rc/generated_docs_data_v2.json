@@ -1494,6 +1494,14 @@
         {
           "filePath": "src/surfaces/point-of-sale/generated/types.ts",
           "syntaxKind": "PropertySignature",
+          "name": "capabilities",
+          "value": "CartCapabilities",
+          "description": "Which Cart API methods are available right now. POS gives it only to an extension whose app is in POS's returns and exchanges pilot, else it's `undefined`.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
           "name": "cartDiscount",
           "value": "Discount",
           "description": "The cart-level discount to apply during bulk update. Replaces existing cart discount. Set to `undefined` to remove current discount.",
@@ -1505,6 +1513,14 @@
           "name": "cartDiscounts",
           "value": "Discount[]",
           "description": "An array of cart-level discounts to apply during bulk update. Replaces all existing cart discounts with the provided array."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "cartType",
+          "value": "CartType",
+          "description": "The kind of cart. POS gives it only to an extension whose app is in POS's returns and exchanges pilot, else it's `undefined`.",
+          "isOptional": true
         },
         {
           "filePath": "src/surfaces/point-of-sale/generated/types.ts",
@@ -1568,6 +1584,14 @@
         {
           "filePath": "src/surfaces/point-of-sale/generated/types.ts",
           "syntaxKind": "PropertySignature",
+          "name": "return",
+          "value": "CartReturn",
+          "description": "The original order and the items selected for return. Only `'Return'` and `'Exchange'` carts have it.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
           "name": "subtotal",
           "value": "string",
           "description": "The subtotal amount of the cart before taxes and discounts, formatted as a currency string."
@@ -1580,7 +1604,7 @@
           "description": "The total tax amount for the cart, formatted as a currency string."
         }
       ],
-      "value": "export interface Cart {\n  /**\n   * The cart-level discount to apply during bulk update. Replaces existing cart discount. Set to `undefined` to remove current discount.\n   */\n  cartDiscount?: Discount;\n  /**\n   * An array of cart-level discounts to apply during bulk update. Replaces all existing cart discounts with the provided array.\n   */\n  cartDiscounts: Discount[];\n  /**\n   * The customer to associate with the cart during bulk update. Replaces existing customer or converts guest cart to customer cart.\n   */\n  customer?: Customer;\n  /**\n   * The final total amount including all items, taxes, and discounts, formatted as a currency string.\n   */\n  grandTotal: string;\n  /**\n   * The cart note to set during bulk update. Replaces existing note or sets new note if none exists. Set to `undefined` to remove current note.\n   */\n  note?: string;\n  /**\n   * The custom key-value properties to apply to the line item. Merged with existing properties—duplicate keys overwrite existing values.\n   */\n  properties: Record<string, string>;\n  /**\n   * The subtotal amount of the cart before taxes and discounts, formatted as a currency string.\n   */\n  subtotal: string;\n  /**\n   * The total tax amount for the cart, formatted as a currency string.\n   */\n  taxTotal: string;\n  /**\n   * Indicates whether the cart is currently editable. An `undefined` value should be treated as `true` for backward compatibility. Use this to determine if cart modification operations are allowed.\n   */\n  editable?: boolean;\n  /**\n   * The ISO 4217 currency code for this cart.\n   */\n  currency: string;\n  /**\n   * An array of line items to set during bulk update. Completely replaces existing cart contents—removes all current items and adds the provided ones.\n   */\n  lineItems: CartLineItem[];\n  /**\n   * The cart's [metafields](/docs/apps/build/custom-data/metafields). Extensions can read them here, but can't change them: `shopify.applyMetafieldChange()` returns an error for a cart change. To set a value, set it on a line item.\n   *\n   * Lists the metafields in shared namespaces, such as `custom`, and the metafields in the reserved namespace of the app that owns the extension. Metafields in other apps' reserved namespaces aren't included. Always empty in `'Return'` and `'Exchange'` carts, which can't have cart metafields.\n   *\n   * Only available on API version `2027-01` and later, on POS version 12.0.0 and later.\n   */\n  metafields: CartMetafield[];\n}"
+      "value": "export interface Cart {\n  /**\n   * The cart-level discount to apply during bulk update. Replaces existing cart discount. Set to `undefined` to remove current discount.\n   */\n  cartDiscount?: Discount;\n  /**\n   * An array of cart-level discounts to apply during bulk update. Replaces all existing cart discounts with the provided array.\n   */\n  cartDiscounts: Discount[];\n  /**\n   * The customer to associate with the cart during bulk update. Replaces existing customer or converts guest cart to customer cart.\n   */\n  customer?: Customer;\n  /**\n   * The final total amount including all items, taxes, and discounts, formatted as a currency string.\n   */\n  grandTotal: string;\n  /**\n   * The cart note to set during bulk update. Replaces existing note or sets new note if none exists. Set to `undefined` to remove current note.\n   */\n  note?: string;\n  /**\n   * The custom key-value properties to apply to the line item. Merged with existing properties—duplicate keys overwrite existing values.\n   */\n  properties: Record<string, string>;\n  /**\n   * The subtotal amount of the cart before taxes and discounts, formatted as a currency string.\n   */\n  subtotal: string;\n  /**\n   * The total tax amount for the cart, formatted as a currency string.\n   */\n  taxTotal: string;\n  /**\n   * Indicates whether the cart is currently editable. An `undefined` value should be treated as `true` for backward compatibility. Use this to determine if cart modification operations are allowed.\n   */\n  editable?: boolean;\n  /**\n   * The ISO 4217 currency code for this cart.\n   */\n  currency: string;\n  /**\n   * Which Cart API methods are available right now. POS gives it only to an extension whose app is in POS's returns and exchanges pilot, else it's `undefined`.\n   */\n  capabilities?: CartCapabilities;\n  /**\n   * The kind of cart. POS gives it only to an extension whose app is in POS's returns and exchanges pilot, else it's `undefined`.\n   */\n  cartType?: CartType;\n  /**\n   * An array of line items to set during bulk update. Completely replaces existing cart contents—removes all current items and adds the provided ones.\n   */\n  lineItems: CartLineItem[];\n  /**\n   * The cart's [metafields](/docs/apps/build/custom-data/metafields). Extensions can read them here, but can't change them: `shopify.applyMetafieldChange()` returns an error for a cart change. To set a value, set it on a line item.\n   *\n   * Lists the metafields in shared namespaces, such as `custom`, and the metafields in the reserved namespace of the app that owns the extension. Metafields in other apps' reserved namespaces aren't included. Always empty in `'Return'` and `'Exchange'` carts, which can't have cart metafields.\n   *\n   * Only available on API version `2027-01` and later, on POS version 12.0.0 and later.\n   */\n  metafields: CartMetafield[];\n  /**\n   * The original order and the items selected for return. Only `'Return'` and `'Exchange'` carts have it.\n   */\n  return?: CartReturn;\n}"
     }
   },
   "CartApi": {
@@ -1806,6 +1830,216 @@
         }
       ],
       "value": "export interface CartApiContent {\n  /**\n   * Add a new address to the customer associated with the cart. The customer must be present in the cart before adding addresses with enhanced address validation and formatting.\n   * @param address the address object to add to the customer in cart\n   */\n  addAddress(address: Address): Promise<void>;\n  /**\n   * Apply a discount code to the cart. The system will validate the code and apply the appropriate discount if the code is valid and applicable to the current cart contents with improved error messaging.\n   * @param code the code for the discount to add to the cart\n   */\n  addCartCodeDiscount(code: string): Promise<void>;\n  /**\n   * Add custom key-value properties to the cart for storing metadata, tracking information, or integration data. Properties are merged with existing cart properties with enhanced validation and conflict resolution.\n   * @param properties the custom key to value object to attribute to the cart\n   */\n  addCartProperties(properties: Record<string, string>): Promise<void>;\n  /**\n   * Add a custom sale item to the cart with specified quantity, title, price, and taxable status. Returns the `UUID` of the created line item for future operations and property management.\n   * @param customSale the custom sale object to add to the cart\n   */\n  addCustomSale(customSale: CustomSale): Promise<string>;\n  /**\n   * Add a product variant to the cart by its numeric `ID` with the specified quantity. Returns the `UUID` of the newly added line item, or an empty string if the user dismissed an oversell guard modal. Throws an error if POS fails to add the line item due to validation or system errors.\n   *\n   * Pass `options` to attach metafields or line-item properties in the same operation, instead of following up with a separate `shopify.applyMetafieldChange()` or `addLineItemProperties` call. Metafields follow the rules of `shopify.applyMetafieldChange()`. If a metafield is invalid, no line item is added, and the call throws.\n   * @param variantId the product variant's numeric ID to add to the cart\n   * @param quantity the number of this variant to add to the cart\n   * @param options optional line-item properties to apply to the new line item in the same operation\n   * @throws {Error} if POS fails to add the line item, or if a metafield is invalid\n   */\n  addLineItem(variantId: number, quantity: number, options?: AddLineItemOptions): Promise<string>;\n  /**\n   * Add custom properties to a specific line item using its `UUID`. Properties are merged with existing line item properties for metadata storage and tracking with enhanced validation.\n   * @param uuid the uuid of the line item to which the properties should be stringd\n   * @param properties the custom key to value object to attribute to the line item\n   */\n  addLineItemProperties(uuid: string, properties: Record<string, string>): Promise<void>;\n  /**\n   * Add a selling plan to a line item in the cart using the line item `UUID`, selling plan `ID`, and selling plan name. Optionally provide delivery interval and interval count for improved performance, otherwise POS will fetch them after syncing the cart.\n   * @param input The selling-plan input to apply to the line item.\n   */\n  addLineItemSellingPlan(input: SetLineItemSellingPlanInput): Promise<void>;\n  /**\n   * Apply a cart-level discount with the specified type (`'Percentage'`, `'FixedAmount'`, or `'Code'`), title, and optional amount. For discount codes, omit the `amount` parameter. Enhanced validation ensures proper discount application.\n   * @param type the type of discount applied (example: 'Percentage')\n   * @param title the title attributed with the discount\n   * @param amount the percentage or fixed monetary amount deducted with the discount. Pass in `undefined` if using discount codes.\n   */\n  applyCartDiscount(type: CartDiscountType, title: string, amount?: string): Promise<void>;\n  /**\n   * Add properties to multiple line items simultaneously using an array of inputs containing line item `UUIDs` and their respective properties for efficient bulk operations with enhanced validation and error reporting.\n   * @param lineItemProperties the collection of custom line item properties to apply to their respective line items.\n   */\n  bulkAddLineItemProperties(lineItemProperties: SetLineItemPropertiesInput[]): Promise<void>;\n  /**\n   * Perform a bulk update of the entire cart state including note, discounts, customer, line items, and properties. Returns the updated cart object after the operation completes with enhanced validation and error handling.\n   *\n   * `bulkCartUpdate` doesn't set or remove [metafields](/docs/apps/build/custom-data/metafields). The cart keeps its metafields, and each line item whose `uuid` is in `cartState.lineItems` keeps its metafields. Line items left out of `cartState.lineItems` are removed with their metafields. To change metafields, use `shopify.applyMetafieldChange()`.\n   * @param cartState the cart state to set\n   */\n  bulkCartUpdate(cartState: CartUpdateInput): Promise<Cart>;\n  /**\n   * Apply discounts to multiple line items simultaneously. Each input specifies the line item `UUID` and discount details for efficient bulk discount operations with enhanced validation and allocation tracking. `FixedAmount` discounts use per-unit amounts. For example, passing `'5.00'` on a line item with quantity 2 results in a $10.00 total discount.\n   * @param lineItemDiscounts a map of discounts to add. They key is the uuid of the line item you want to add the discount to. The value is the discount input.\n   */\n  bulkSetLineItemDiscounts(lineItemDiscounts: SetLineItemDiscountInput[]): Promise<void>;\n  /**\n   * Remove all line items and reset the cart to an empty state. This action can't be undone and will clear all cart contents including line items, discounts, properties, and selling plans.\n   */\n  clearCart(): Promise<void>;\n  /**\n   * Provides read-only access to the current cart state and allows subscribing to cart changes. The `value` property provides the current cart state, and `subscribe` allows listening to changes with improved performance and memory management.\n   */\n  current: ReadonlySignalLike<Cart>;\n  /**\n   * Delete an existing address from the customer using the address `ID`. The customer must be present in the cart to perform this operation with improved error handling for invalid address `IDs`.\n   * @param addressId the address ID to delete\n   */\n  deleteAddress(addressId: number): Promise<void>;\n  /**\n   * Remove all discounts from both the cart and individual line items. Set `disableAutomaticDiscounts` to `true` to prevent automatic discounts from being reapplied after removal with enhanced discount allocation handling.\n   * @param disableAutomaticDiscounts Whether or not automatic discounts should be enabled after removing the discounts.\n   */\n  removeAllDiscounts(disableAutomaticDiscounts: boolean): Promise<void>;\n  /**\n   * Remove the current cart-level discount. This only affects cart-level discounts and does not impact line item discounts or automatic discount eligibility.\n   */\n  removeCartDiscount(): Promise<void>;\n  /**\n   * Remove specific cart properties by their keys. Only the specified property keys will be removed while other properties remain intact with improved error handling for non-existent keys.\n   * @param keys the collection of keys to be removed from the cart properties\n   */\n  removeCartProperties(keys: string[]): Promise<void>;\n  /**\n   * Remove the currently associated customer from the cart, converting it back to a guest cart without customer-specific benefits or information while preserving cart contents.\n   */\n  removeCustomer(): Promise<void>;\n  /**\n   * Remove a specific line item from the cart using its `UUID`. The line item will be completely removed from the cart along with any associated discounts, properties, or selling plans.\n   * @param uuid the uuid of the line item that should be removed\n   */\n  removeLineItem(uuid: string): Promise<void>;\n  /**\n   * Remove all discounts from a specific line item identified by its `UUID`. This will clear any custom discounts applied to the line item while preserving discount allocation history.\n   * @param uuid the uuid of the line item whose discounts should be removed\n   */\n  removeLineItemDiscount(uuid: string): Promise<void>;\n  /**\n   * Remove specific properties from a line item by `UUID` and property keys. Only the specified keys will be removed while other properties remain intact with improved error handling.\n   * @param uuid the uuid of the line item to which the properties should be removed\n   * @param keys the collection of keys to be removed from the line item properties\n   */\n  removeLineItemProperties(uuid: string, keys: string[]): Promise<void>;\n  /**\n   * Remove the selling plan from a line item in the cart using the line item `UUID`. This will clear any subscription or recurring purchase configuration from the line item.\n   * @param uuid the uuid of the line item whose selling plan should be removed\n   */\n  removeLineItemSellingPlan(uuid: string): Promise<void>;\n  /**\n   * Set the attributed staff member for all line items in the cart using the staff `ID`. Pass `undefined` to clear staff attribution from all line items with enhanced staff validation and tracking.\n   * @param staffId the ID of the staff. Providing undefined will clear the attributed staff from all line items.\n   */\n  setAttributedStaff(staffId: AttributedStaffId): Promise<void>;\n  /**\n   * Set the attributed staff member for a specific line item using the staff `ID` and line item `UUID`. Pass `undefined` as `staffId` to clear attribution from the line item with improved validation and error handling.\n   * @param staffId the ID of the staff. Providing undefined will clear the attributed staff on the line item.\n   * @param lineItemUuid the UUID of the line item.\n   */\n  setAttributedStaffToLineItem(staffId: AttributedStaffId, lineItemUuid: string): Promise<void>;\n  /**\n   * Associate a customer with the current cart using the customer object containing the customer `ID`. This enables customer-specific pricing, discounts, and checkout features with enhanced customer data validation.\n   * @param customer the customer object to add to the cart\n   */\n  setCustomer(customer: Customer): Promise<void>;\n  /**\n   * Apply a discount to a specific line item using its `UUID`. Specify the discount type (`'Percentage'` or `'FixedAmount'`), title, and amount value with improved discount allocation tracking. `FixedAmount` discounts use per-unit amounts. For example, passing `'5.00'` on a line item with quantity 2 results in a $10.00 total discount.\n   * @param uuid the uuid of the line item that should receive a discount\n   * @param type the type of discount applied (example: 'Percentage')\n   * @param title the title attributed with the discount\n   * @param amount the percentage or fixed monetary amount deducted with the discout\n   */\n  setLineItemDiscount(uuid: string, type: LineItemDiscountType, title: string, amount: string): Promise<void>;\n  /**\n   * Set a specific address as the default address for the customer using the address `ID`. The customer must be present in the cart to update the default address with enhanced validation.\n   * @param addressId the address ID to set as the default address\n   */\n  updateDefaultAddress(addressId: number): Promise<void>;\n  /**\n   * Set the quantity of an existing line item identified by its `UUID`, preserving the line item's properties, discounts, and selling plans. This is equivalent to a merchant adjusting the quantity on the native cart line.\n   *\n   * If POS has split the line into multiple allocations that share the same `UUID` (for example, lines split across delivery methods), the target line is ambiguous and the call throws instead of guessing.\n   *\n   * Only available on API version `2026-10` and later.\n   * @param uuid the UUID of the line item to update\n   * @param quantity the new absolute quantity; must be an integer of 1 or greater. To remove a line item, use `removeLineItem` instead.\n   * @throws {Error} if the line item is not found, the `UUID` matches multiple split-line allocations, the quantity is invalid, the cart is not editable because it is a return or exchange, or the POS app version does not support this method.\n   */\n  updateLineItemQuantity(uuid: string, quantity: number): Promise<void>;\n}"
+    }
+  },
+  "CartCapabilities": {
+    "src/surfaces/point-of-sale/generated/types.ts": {
+      "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+      "name": "CartCapabilities",
+      "description": "Whether each Cart API method that changes the cart is available, by method name.",
+      "isPublicDocs": true,
+      "members": [
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "addAddress",
+          "value": "CartMethodCapability",
+          "description": "Whether `addAddress` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "addCartCodeDiscount",
+          "value": "CartMethodCapability",
+          "description": "Whether `addCartCodeDiscount` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "addCartProperties",
+          "value": "CartMethodCapability",
+          "description": "Whether `addCartProperties` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "addCustomSale",
+          "value": "CartMethodCapability",
+          "description": "Whether `addCustomSale` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "addLineItem",
+          "value": "CartMethodCapability",
+          "description": "Whether `addLineItem` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "addLineItemProperties",
+          "value": "CartMethodCapability",
+          "description": "Whether `addLineItemProperties` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "addLineItemSellingPlan",
+          "value": "CartMethodCapability",
+          "description": "Whether `addLineItemSellingPlan` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "applyCartDiscount",
+          "value": "CartMethodCapability",
+          "description": "Whether `applyCartDiscount` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "bulkAddLineItemProperties",
+          "value": "CartMethodCapability",
+          "description": "Whether `bulkAddLineItemProperties` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "bulkCartUpdate",
+          "value": "CartMethodCapability",
+          "description": "Whether `bulkCartUpdate` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "bulkSetLineItemDiscounts",
+          "value": "CartMethodCapability",
+          "description": "Whether `bulkSetLineItemDiscounts` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "clearCart",
+          "value": "CartMethodCapability",
+          "description": "Whether `clearCart` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "deleteAddress",
+          "value": "CartMethodCapability",
+          "description": "Whether `deleteAddress` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "removeAllDiscounts",
+          "value": "CartMethodCapability",
+          "description": "Whether `removeAllDiscounts` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "removeCartDiscount",
+          "value": "CartMethodCapability",
+          "description": "Whether `removeCartDiscount` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "removeCartProperties",
+          "value": "CartMethodCapability",
+          "description": "Whether `removeCartProperties` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "removeCustomer",
+          "value": "CartMethodCapability",
+          "description": "Whether `removeCustomer` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "removeLineItem",
+          "value": "CartMethodCapability",
+          "description": "Whether `removeLineItem` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "removeLineItemDiscount",
+          "value": "CartMethodCapability",
+          "description": "Whether `removeLineItemDiscount` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "removeLineItemProperties",
+          "value": "CartMethodCapability",
+          "description": "Whether `removeLineItemProperties` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "removeLineItemSellingPlan",
+          "value": "CartMethodCapability",
+          "description": "Whether `removeLineItemSellingPlan` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "setAttributedStaff",
+          "value": "CartMethodCapability",
+          "description": "Whether `setAttributedStaff` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "setAttributedStaffToLineItem",
+          "value": "CartMethodCapability",
+          "description": "Whether `setAttributedStaffToLineItem` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "setCustomer",
+          "value": "CartMethodCapability",
+          "description": "Whether `setCustomer` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "setLineItemDiscount",
+          "value": "CartMethodCapability",
+          "description": "Whether `setLineItemDiscount` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "updateDefaultAddress",
+          "value": "CartMethodCapability",
+          "description": "Whether `updateDefaultAddress` is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "updateLineItemQuantity",
+          "value": "CartMethodCapability",
+          "description": "Whether `updateLineItemQuantity` is available."
+        }
+      ],
+      "value": "export interface CartCapabilities {\n  /**\n   * Whether `addAddress` is available.\n   */\n  addAddress: CartMethodCapability;\n  /**\n   * Whether `addCartCodeDiscount` is available.\n   */\n  addCartCodeDiscount: CartMethodCapability;\n  /**\n   * Whether `addCartProperties` is available.\n   */\n  addCartProperties: CartMethodCapability;\n  /**\n   * Whether `addCustomSale` is available.\n   */\n  addCustomSale: CartMethodCapability;\n  /**\n   * Whether `addLineItem` is available.\n   */\n  addLineItem: CartMethodCapability;\n  /**\n   * Whether `addLineItemProperties` is available.\n   */\n  addLineItemProperties: CartMethodCapability;\n  /**\n   * Whether `addLineItemSellingPlan` is available.\n   */\n  addLineItemSellingPlan: CartMethodCapability;\n  /**\n   * Whether `applyCartDiscount` is available.\n   */\n  applyCartDiscount: CartMethodCapability;\n  /**\n   * Whether `bulkAddLineItemProperties` is available.\n   */\n  bulkAddLineItemProperties: CartMethodCapability;\n  /**\n   * Whether `bulkCartUpdate` is available.\n   */\n  bulkCartUpdate: CartMethodCapability;\n  /**\n   * Whether `bulkSetLineItemDiscounts` is available.\n   */\n  bulkSetLineItemDiscounts: CartMethodCapability;\n  /**\n   * Whether `clearCart` is available.\n   */\n  clearCart: CartMethodCapability;\n  /**\n   * Whether `deleteAddress` is available.\n   */\n  deleteAddress: CartMethodCapability;\n  /**\n   * Whether `removeAllDiscounts` is available.\n   */\n  removeAllDiscounts: CartMethodCapability;\n  /**\n   * Whether `removeCartDiscount` is available.\n   */\n  removeCartDiscount: CartMethodCapability;\n  /**\n   * Whether `removeCartProperties` is available.\n   */\n  removeCartProperties: CartMethodCapability;\n  /**\n   * Whether `removeCustomer` is available.\n   */\n  removeCustomer: CartMethodCapability;\n  /**\n   * Whether `removeLineItem` is available.\n   */\n  removeLineItem: CartMethodCapability;\n  /**\n   * Whether `removeLineItemDiscount` is available.\n   */\n  removeLineItemDiscount: CartMethodCapability;\n  /**\n   * Whether `removeLineItemProperties` is available.\n   */\n  removeLineItemProperties: CartMethodCapability;\n  /**\n   * Whether `removeLineItemSellingPlan` is available.\n   */\n  removeLineItemSellingPlan: CartMethodCapability;\n  /**\n   * Whether `setAttributedStaff` is available.\n   */\n  setAttributedStaff: CartMethodCapability;\n  /**\n   * Whether `setAttributedStaffToLineItem` is available.\n   */\n  setAttributedStaffToLineItem: CartMethodCapability;\n  /**\n   * Whether `setCustomer` is available.\n   */\n  setCustomer: CartMethodCapability;\n  /**\n   * Whether `setLineItemDiscount` is available.\n   */\n  setLineItemDiscount: CartMethodCapability;\n  /**\n   * Whether `updateDefaultAddress` is available.\n   */\n  updateDefaultAddress: CartMethodCapability;\n  /**\n   * Whether `updateLineItemQuantity` is available.\n   */\n  updateLineItemQuantity: CartMethodCapability;\n}"
+    }
+  },
+  "CartCapabilityReason": {
+    "src/surfaces/point-of-sale/generated/types.ts": {
+      "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+      "syntaxKind": "TypeAliasDeclaration",
+      "name": "CartCapabilityReason",
+      "description": "Why a Cart API method isn't available.\n\n- `'POS_OUTDATED'`: The method needs a newer POS version.\n- `'UNSUPPORTED_IN_CART'`: This type of cart doesn't support the method, such as `bulkCartUpdate` in a return.\n- `'ORDER_NOT_EXCHANGEABLE'`: The original order can't be exchanged.\n- `'CART_LOCKED'`: POS has locked this change, for example while it processes a payment or refund.\n- `'UNKNOWN'`: Any other reason.",
+      "isPublicDocs": true,
+      "value": "'POS_OUTDATED' | 'UNSUPPORTED_IN_CART' | 'ORDER_NOT_EXCHANGEABLE' | 'CART_LOCKED' | 'UNKNOWN'"
     }
   },
   "CartDiscountType": {
@@ -2048,6 +2282,57 @@
       "value": "export interface CartMetafield {\n  /**\n   * The key name of the metafield, such as `'gift_message'` or `'event_date'`. Together with `namespace`, this uniquely identifies the metafield on its owner (the cart or a line item).\n   */\n  key: string;\n  /**\n   * The namespace of the metafield, such as `'custom'`, or `'app--<app id>'` for the app-reserved namespace. A metafield read from the cart has the namespace that `$app` stands for, never `'$app'`. Together with `key`, this uniquely identifies the metafield on its owner (the cart or a line item).\n   */\n  namespace: string;\n  /**\n   * The metafield's [type name](/docs/apps/build/custom-data/metafields/list-of-data-types), such as `'single_line_text_field'`, `'date'`, or `'json'`.\n   */\n  type: string;\n  /**\n   * The value stored in the metafield, always as a string. For example, a `number_integer` metafield stores `'42'`, and a `json` metafield stores a JSON string.\n   */\n  value: string;\n}"
     }
   },
+  "CartMethodCapability": {
+    "src/surfaces/point-of-sale/generated/types.ts": {
+      "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+      "name": "CartMethodCapability",
+      "description": "Whether a Cart API method is available. When it isn't, `reason` says why. An available method can still fail, for example with invalid input.",
+      "isPublicDocs": true,
+      "members": [
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "isAvailable",
+          "value": "boolean",
+          "description": "Whether the method is available."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "reason",
+          "value": "CartCapabilityReason",
+          "description": "Why the method isn't available. Only an unavailable method has it.",
+          "isOptional": true
+        }
+      ],
+      "value": "export interface CartMethodCapability {\n  /**\n   * Whether the method is available.\n   */\n  isAvailable: boolean;\n  /**\n   * Why the method isn't available. Only an unavailable method has it.\n   */\n  reason?: CartCapabilityReason;\n}"
+    }
+  },
+  "CartReturn": {
+    "src/surfaces/point-of-sale/generated/types.ts": {
+      "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+      "name": "CartReturn",
+      "description": "The original order and the items selected for return.",
+      "isPublicDocs": true,
+      "members": [
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "lineItems",
+          "value": "ReturnLineItem[]",
+          "description": "The items selected for return."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "order",
+          "value": "Order",
+          "description": "The order that's being returned. Its `name` is empty when POS doesn't know it."
+        }
+      ],
+      "value": "export interface CartReturn {\n  /**\n   * The items selected for return.\n   */\n  lineItems: ReturnLineItem[];\n  /**\n   * The order that's being returned. Its `name` is empty when POS doesn't know it.\n   */\n  order: Order;\n}"
+    }
+  },
   "CartTarget": {
     "src/surfaces/point-of-sale/generated/types.ts": {
       "filePath": "src/surfaces/point-of-sale/generated/types.ts",
@@ -2056,6 +2341,16 @@
       "description": "Targets the whole cart rather than a specific line item.",
       "isPublicDocs": true,
       "value": "'$.cart'"
+    }
+  },
+  "CartType": {
+    "src/surfaces/point-of-sale/generated/types.ts": {
+      "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+      "syntaxKind": "TypeAliasDeclaration",
+      "name": "CartType",
+      "description": "The kind of cart that a `Cart` represents.\n\n- `'Checkout'`: A regular sale.\n- `'Return'`: A return. The returned items are in `cart.return.lineItems`.\n- `'Exchange'`: A return with new items in exchange. The new items are in `cart.lineItems`.\n- `'Unsupported'`: A POS flow that extensions don't support. Extensions can't change the cart and shouldn't rely on its contents.",
+      "isPublicDocs": true,
+      "value": "'Checkout' | 'Return' | 'Exchange' | 'Unsupported'"
     }
   },
   "CartUpdateInput": {
@@ -7695,6 +7990,31 @@
       "value": "export interface Operation {\n  validationAdd?: ValidationAdd;\n}"
     }
   },
+  "Order": {
+    "src/surfaces/point-of-sale/generated/types.ts": {
+      "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+      "name": "Order",
+      "description": "The ID and name of an order or draft order.",
+      "isPublicDocs": true,
+      "members": [
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "id",
+          "value": "number",
+          "description": "The unique identifier for the order or draft order."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "name",
+          "value": "string",
+          "description": "The name of the order or draft order as configured by the merchant."
+        }
+      ],
+      "value": "export interface Order {\n  /**\n   * The unique identifier for the order or draft order.\n   */\n  id: number;\n  /**\n   * The name of the order or draft order as configured by the merchant.\n   */\n  name: string;\n}"
+    }
+  },
   "OrderApi": {
     "src/surfaces/point-of-sale/generated/api.ts": {
       "filePath": "src/surfaces/point-of-sale/generated/api.ts",
@@ -10383,6 +10703,256 @@
       "description": "The `transactionType` of a completed return.",
       "isPublicDocs": true,
       "value": "'Return'"
+    }
+  },
+  "ReturnLineItem": {
+    "src/surfaces/point-of-sale/generated/types.ts": {
+      "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+      "name": "ReturnLineItem",
+      "description": "An item selected for return. Staff choose the items, quantities, reasons and restocking in POS, so extensions can only read them.",
+      "isPublicDocs": true,
+      "members": [
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "canRestock",
+          "value": "boolean",
+          "description": "Whether the item can be restocked."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "lineItem",
+          "value": "ReturnedOrderLineItem",
+          "description": "The original order line item. Its `quantity` is the quantity originally ordered, when POS knows it. Its `price` already includes the line's discounts, except discount codes, and `discounts` lists them all."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "orderLineItemId",
+          "value": "number",
+          "description": "The ID of the original order line item."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "quantity",
+          "value": "number",
+          "description": "The quantity selected for return."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "returnReason",
+          "value": "ReturnReason",
+          "description": "The return reason, if one is selected.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "returnReasonNote",
+          "value": "string",
+          "description": "The note for the return reason. Empty when there's no note."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "shouldRestock",
+          "value": "boolean",
+          "description": "Whether the item will be restocked."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "uuid",
+          "value": "string",
+          "description": "Identifies the returned item."
+        }
+      ],
+      "value": "export interface ReturnLineItem {\n  /**\n   * Whether the item can be restocked.\n   */\n  canRestock: boolean;\n  /**\n   * The original order line item. Its `quantity` is the quantity originally ordered, when POS knows it. Its `price` already includes the line's discounts, except discount codes, and `discounts` lists them all.\n   */\n  lineItem: ReturnedOrderLineItem;\n  /**\n   * The ID of the original order line item.\n   */\n  orderLineItemId: number;\n  /**\n   * The quantity selected for return.\n   */\n  quantity: number;\n  /**\n   * The return reason, if one is selected.\n   */\n  returnReason?: ReturnReason;\n  /**\n   * The note for the return reason. Empty when there's no note.\n   */\n  returnReasonNote: string;\n  /**\n   * Whether the item will be restocked.\n   */\n  shouldRestock: boolean;\n  /**\n   * Identifies the returned item.\n   */\n  uuid: string;\n}"
+    }
+  },
+  "ReturnReason": {
+    "src/surfaces/point-of-sale/generated/types.ts": {
+      "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+      "name": "ReturnReason",
+      "description": "A return reason from Shopify's return reason library.",
+      "isPublicDocs": true,
+      "members": [
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "id",
+          "value": "number",
+          "description": "The ID of the return reason."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "name",
+          "value": "string",
+          "description": "The display name of the return reason."
+        }
+      ],
+      "value": "export interface ReturnReason {\n  /**\n   * The ID of the return reason.\n   */\n  id: number;\n  /**\n   * The display name of the return reason.\n   */\n  name: string;\n}"
+    }
+  },
+  "ReturnedOrderLineItem": {
+    "src/surfaces/point-of-sale/generated/types.ts": {
+      "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+      "name": "ReturnedOrderLineItem",
+      "description": "The original order line item of an item selected for return: a `LineItem` whose `quantity` is the quantity originally ordered, when POS knows it.",
+      "isPublicDocs": true,
+      "members": [
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "attributedUserId",
+          "value": "number",
+          "description": "The staff member 'ID' attributed to this line item. Returns 'undefined' if no staff attribution is set. Use for commission tracking and performance analytics.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "components",
+          "value": "LineItemComponent[]",
+          "description": "Bundle components for this line item. Only present for [product bundles](/docs/apps/build/product-merchandising/bundles). Each component represents an individual item within the bundle with its own tax information.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "discountAllocations",
+          "value": "DiscountAllocation[]",
+          "description": "An array of discount allocations applied to this line item, providing detailed breakdown of how discounts are distributed. Returns 'undefined' if no allocations exist. Use for enhanced discount tracking and reporting.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "discounts",
+          "value": "Discount[]",
+          "description": "An array of discounts applied to this line item. Empty array if no discounts are active. Use for displaying line item savings and discount details."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "hasSellingPlanGroups",
+          "value": "boolean",
+          "description": "Determines whether this line item has selling plan groups (subscription options) available. Returns 'undefined' if selling plan information is unavailable. Use for displaying subscription options.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "isGiftCard",
+          "value": "boolean",
+          "description": "Determines whether this line item is a gift card. Gift cards have special handling requirements and business logic. Use for implementing gift card-specific workflows."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "price",
+          "value": "number",
+          "description": "The unit price of the line item. Returns 'undefined' for custom sales without set prices. Use for pricing calculations and displays.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "productId",
+          "value": "number",
+          "description": "The product 'ID' this line item represents. Returns 'undefined' for custom sales or non-product items. Use for product-specific operations and linking to product details.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "properties",
+          "value": "Record<string, string>",
+          "description": "The custom key-value properties attached to this line item. Empty object if no properties are set. Use for metadata, customization options, or integration data."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "quantity",
+          "value": "number",
+          "description": "The quantity originally ordered. Returns 'undefined' when POS doesn't know it.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "requiresSellingPlan",
+          "value": "boolean",
+          "description": "Determines whether this line item requires a selling plan (subscription) to be purchased. Returns 'undefined' if selling plan information is unavailable. Use for implementing subscription-based product handling.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "sellingPlan",
+          "value": "SellingPlan",
+          "description": "The currently selected selling plan for this line item. Returns 'undefined' if no selling plan is applied. Contains selling plan details including 'ID', name, and delivery intervals. Use for subscription management and recurring purchase functionality.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "sku",
+          "value": "string",
+          "description": "The Stock Keeping Unit (SKU) identifier for this line item. Returns 'undefined' if no SKU is configured. Use for inventory tracking and product identification.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "taxable",
+          "value": "boolean",
+          "description": "Determines whether this line item is subject to tax calculations. Use for tax computation, compliance, and pricing displays."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "taxLines",
+          "value": "TaxLine[]",
+          "description": "An array of tax lines applied to this line item, containing tax amounts and rates. Use for detailed tax reporting and compliance."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "title",
+          "value": "string",
+          "description": "The display title of the line item. Returns 'undefined' for items without titles. Use for customer-facing displays and cart item identification.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "uuid",
+          "value": "string",
+          "description": "The unique identifier for this line item within the cart. Use for line item-specific operations like updates, removals, or property modifications."
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "variantId",
+          "value": "number",
+          "description": "The product variant 'ID' this line item represents. Returns 'undefined' for custom sales or non-variant items. Use for variant-specific operations and product details.",
+          "isOptional": true
+        },
+        {
+          "filePath": "src/surfaces/point-of-sale/generated/types.ts",
+          "syntaxKind": "PropertySignature",
+          "name": "vendor",
+          "value": "string",
+          "description": "The vendor or brand name for this line item. Returns 'undefined' if no vendor is set. Use for vendor-specific displays and organization.",
+          "isOptional": true
+        }
+      ],
+      "value": "export interface ReturnedOrderLineItem {\n  /**\n   * The staff member 'ID' attributed to this line item. Returns 'undefined' if no staff attribution is set. Use for commission tracking and performance analytics.\n   */\n  attributedUserId?: number;\n  /**\n   * Bundle components for this line item. Only present for [product bundles](/docs/apps/build/product-merchandising/bundles). Each component represents an individual item within the bundle with its own tax information.\n   */\n  components?: LineItemComponent[];\n  /**\n   * An array of discount allocations applied to this line item, providing detailed breakdown of how discounts are distributed. Returns 'undefined' if no allocations exist. Use for enhanced discount tracking and reporting.\n   */\n  discountAllocations?: DiscountAllocation[];\n  /**\n   * An array of discounts applied to this line item. Empty array if no discounts are active. Use for displaying line item savings and discount details.\n   */\n  discounts: Discount[];\n  /**\n   * Determines whether this line item has selling plan groups (subscription options) available. Returns 'undefined' if selling plan information is unavailable. Use for displaying subscription options.\n   */\n  hasSellingPlanGroups?: boolean;\n  /**\n   * Determines whether this line item is a gift card. Gift cards have special handling requirements and business logic. Use for implementing gift card-specific workflows.\n   */\n  isGiftCard: boolean;\n  /**\n   * The unit price of the line item. Returns 'undefined' for custom sales without set prices. Use for pricing calculations and displays.\n   */\n  price?: number;\n  /**\n   * The product 'ID' this line item represents. Returns 'undefined' for custom sales or non-product items. Use for product-specific operations and linking to product details.\n   */\n  productId?: number;\n  /**\n   * The custom key-value properties attached to this line item. Empty object if no properties are set. Use for metadata, customization options, or integration data.\n   */\n  properties: Record<string, string>;\n  /**\n   * The quantity originally ordered. Returns 'undefined' when POS doesn't know it.\n   */\n  quantity?: number;\n  /**\n   * Determines whether this line item requires a selling plan (subscription) to be purchased. Returns 'undefined' if selling plan information is unavailable. Use for implementing subscription-based product handling.\n   */\n  requiresSellingPlan?: boolean;\n  /**\n   * The currently selected selling plan for this line item. Returns 'undefined' if no selling plan is applied. Contains selling plan details including 'ID', name, and delivery intervals. Use for subscription management and recurring purchase functionality.\n   */\n  sellingPlan?: SellingPlan;\n  /**\n   * The Stock Keeping Unit (SKU) identifier for this line item. Returns 'undefined' if no SKU is configured. Use for inventory tracking and product identification.\n   */\n  sku?: string;\n  /**\n   * An array of tax lines applied to this line item, containing tax amounts and rates. Use for detailed tax reporting and compliance.\n   */\n  taxLines: TaxLine[];\n  /**\n   * Determines whether this line item is subject to tax calculations. Use for tax computation, compliance, and pricing displays.\n   */\n  taxable: boolean;\n  /**\n   * The display title of the line item. Returns 'undefined' for items without titles. Use for customer-facing displays and cart item identification.\n   */\n  title?: string;\n  /**\n   * The unique identifier for this line item within the cart. Use for line item-specific operations like updates, removals, or property modifications.\n   */\n  uuid: string;\n  /**\n   * The product variant 'ID' this line item represents. Returns 'undefined' for custom sales or non-variant items. Use for variant-specific operations and product details.\n   */\n  variantId?: number;\n  /**\n   * The vendor or brand name for this line item. Returns 'undefined' if no vendor is set. Use for vendor-specific displays and organization.\n   */\n  vendor?: string;\n}"
     }
   },
   "SaleCompleteEvent": {
